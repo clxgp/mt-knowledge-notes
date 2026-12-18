@@ -1,0 +1,123 @@
+// Build script: notes/*.md -> dist/*.html
+// Formulas are pre-rendered to inline SVG (Computer Modern glyphs) at build
+// time, so pages display math with no runtime JS and no web-font loading.
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { join, basename } from 'node:path';
+import { marked } from 'marked';
+import { mathjax } from 'mathjax-full/js/mathjax.js';
+import { TeX } from 'mathjax-full/js/input/tex.js';
+import { SVG } from 'mathjax-full/js/output/svg.js';
+import { liteAdaptor } from 'mathjax-full/js/adaptors/liteAdaptor.js';
+import { RegisterHTMLHandler } from 'mathjax-full/js/handlers/html.js';
+import { AllPackages } from 'mathjax-full/js/input/tex/AllPackages.js';
+
+const adaptor = liteAdaptor();
+RegisterHTMLHandler(adaptor);
+const tex = new TeX({ packages: AllPackages });
+const svg = new SVG({ fontCache: 'local' });
+const doc = mathjax.document('', { InputJax: tex, OutputJax: svg });
+
+function renderMath(src, display) {
+  const node = doc.convert(src, { display, em: 16, ex: 8, containerWidth: 800 });
+  let html = adaptor.outerHTML(node);
+  // Strip MathJax's assistive MathML to keep pages lean; keep the SVG.
+  html = html.replace(/<mjx-assistive-mml[\s\S]*?<\/mjx-assistive-mml>/g, '');
+  return display ? `<div class="math-display">${html}</div>` : html;
+}
+
+const CATEGORIES = [
+  ['math', '数学基础'],
+  ['bayes', '概率与贝叶斯'],
+  ['mt', '大地电磁'],
+];
+
+function parseNote(path) {
+  let md = readFileSync(path, 'utf8');
+  const titleMatch = md.match(/^#\s+(.+)$/m);
+  const title = titleMatch ? titleMatch[1].trim() : basename(path, '.md');
+  md = md.replace(/^#\s+.+$/m, '');
+  const maths = [];
+  md = md.replace(/\$\$([\s\S]+?)\$\$/g, (_, s) => {
+    maths.push(renderMath(s.trim(), true));
+    return `\n\n@@MATH${maths.length - 1}@@\n\n`;
+  });
+  md = md.replace(/\$([^$\n]+?)\$/g, (_, s) => {
+    maths.push(renderMath(s.trim(), false));
+    return `@@MATH${maths.length - 1}@@`;
+  });
+  let html = marked.parse(md);
+  html = html.replace(/<p>@@MATH(\d+)@@<\/p>/g, (_, i) => maths[+i]);
+  html = html.replace(/@@MATH(\d+)@@/g, (_, i) => maths[+i]);
+  return { title, html };
+}
+
+const notes = [];
+for (const [dir, label] of CATEGORIES) {
+  const files = readdirSync(join('notes', dir)).filter(f => f.endsWith('.md')).sort();
+  for (const f of files) {
+    const slug = basename(f, '.md');
+    const { title, html } = parseNote(join('notes', dir, f));
+    notes.push({ dir, label, slug, title, html, href: `${dir}/${slug}.html` });
+  }
+}
+
+function nav(activeHref, prefix) {
+  let out = `<nav><a class="home" href="${prefix}index.html">知识笔记</a>`;
+  for (const [dir, label] of CATEGORIES) {
+    out += `<h3>${label}</h3><ul>`;
+    for (const n of notes.filter(n => n.dir === dir)) {
+      const cls = n.href === activeHref ? ' class="active"' : '';
+      out += `<li><a${cls} href="${prefix}${n.href}">${n.title}</a></li>`;
+    }
+    out += '</ul>';
+  }
+  return out + '</nav>';
+}
+
+const CSS = `
+:root{--ink:#1c2733;--muted:#5b6b7a;--accent:#0e6e6e;--bg:#f4f6f8;--card:#fff;--line:#dde4ea}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+.layout{display:flex;max-width:1180px;margin:0 auto;gap:28px;padding:28px 20px}
+nav{width:250px;flex:none;position:sticky;top:28px;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+nav .home{font-size:20px;font-weight:700;color:var(--accent);text-decoration:none}
+nav h3{font-size:13px;color:var(--muted);letter-spacing:.12em;margin:20px 0 6px}
+nav ul{list-style:none;margin:0;padding:0}nav li{margin:4px 0}
+nav li a{color:var(--ink);text-decoration:none;font-size:15px}
+nav li a:hover{color:var(--accent)}nav li a.active{color:var(--accent);font-weight:700}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 42px}
+h1{font-size:27px;line-height:1.4;margin:0 0 18px}h2{font-size:20px;margin:30px 0 10px;color:#123}
+blockquote{border-left:4px solid var(--accent);background:#eef6f6;margin:16px 0;padding:10px 18px;border-radius:0 10px 10px 0}
+table{border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:6px 14px}
+.math-display{overflow-x:auto;text-align:center;margin:16px 0;padding:4px 0}
+mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
+.math-display mjx-container[jax="SVG"]{display:block}
+code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+a{color:var(--accent)}
+.index-list{list-style:none;padding:0}.index-list li{margin:10px 0;font-size:17px}
+.cat{color:var(--muted);font-size:13px;margin-left:8px}
+@media(max-width:820px){.layout{flex-direction:column;padding:14px}nav{width:auto;position:static}main{padding:22px 18px}}
+`;
+
+function page(title, activeHref, prefix, body) {
+  return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title} · 知识笔记</title><style>${CSS}</style></head>
+<body><div class="layout">${nav(activeHref, prefix)}<main>${body}</main></div></body></html>`;
+}
+
+rmSync('dist', { recursive: true, force: true });
+mkdirSync('dist', { recursive: true });
+
+const indexBody = `<h1>知识笔记</h1>
+<p>大地电磁、贝叶斯反演与数学基础的学习笔记。公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。笔记源文件在仓库 <code>notes/</code> 下，更新理解后修改源文件、推送，网站自动重新部署。</p>` +
+  CATEGORIES.map(([dir, label]) =>
+    `<h2>${label}</h2><ul class="index-list">` +
+    notes.filter(n => n.dir === dir).map(n => `<li><a href="${n.href}">${n.title}</a></li>`).join('') +
+    '</ul>').join('');
+writeFileSync('dist/index.html', page('首页', '', '', indexBody));
+
+for (const n of notes) {
+  mkdirSync(join('dist', n.dir), { recursive: true });
+  writeFileSync(join('dist', n.href), page(n.title, n.href, '../', `<h1>${n.title}</h1>${n.html}`));
+}
+console.log(`Built ${notes.length} notes + index into dist/`);
