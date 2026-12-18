@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页 · 知识笔记</title><style>
+:root{--ink:#1c2733;--muted:#5b6b7a;--accent:#0e6e6e;--bg:#f4f6f8;--card:#fff;--line:#dde4ea}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+.layout{display:flex;max-width:1180px;margin:0 auto;gap:28px;padding:28px 20px}
+nav{width:250px;flex:none;position:sticky;top:28px;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+nav .home{font-size:20px;font-weight:700;color:var(--accent);text-decoration:none}
+nav h3{font-size:13px;color:var(--muted);letter-spacing:.12em;margin:20px 0 6px}
+nav ul{list-style:none;margin:0;padding:0}nav li{margin:4px 0}
+nav li a{color:var(--ink);text-decoration:none;font-size:15px}
+nav li a:hover{color:var(--accent)}nav li a.active{color:var(--accent);font-weight:700}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 42px}
+h1{font-size:27px;line-height:1.4;margin:0 0 18px}h2{font-size:20px;margin:30px 0 10px;color:#123}
+blockquote{border-left:4px solid var(--accent);background:#eef6f6;margin:16px 0;padding:10px 18px;border-radius:0 10px 10px 0}
+table{border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:6px 14px}
+.math-display{overflow-x:auto;text-align:center;margin:16px 0;padding:4px 0}
+mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
+.math-display mjx-container[jax="SVG"]{display:block}
+code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+a{color:var(--accent)}
+.index-list{list-style:none;padding:0}.index-list li{margin:10px 0;font-size:17px}
+.cat{color:var(--muted);font-size:13px;margin-left:8px}
+@media(max-width:820px){.layout{flex-direction:column;padding:14px}nav{width:auto;position:static}main{padding:22px 18px}}
+</style></head>
+<body><div class="layout"><nav><a class="home" href="index.html">知识笔记</a><h3>数学基础</h3><ul><li><a href="math/conjugate-gradient.html">共轭梯度法（CG）推导要点</a></li><li><a href="math/ldlt-bayesian-inversion.html">LDL^T 与贝叶斯反演：解方程的那一步</a></li><li><a href="math/matrix-calculus.html">矩阵求导速查表：从求和式到贝叶斯反演</a></li><li><a href="math/svd.html">奇异值分解（SVD）原理</a></li></ul><h3>概率与贝叶斯</h3><ul><li><a href="bayes/gpml-ch2-regression.html">GPML 第 2 章：高斯过程回归</a></li></ul><h3>大地电磁</h3><ul><li><a href="mt/ni-rb.html">NI-RB：非侵入式降阶基代理模型</a></li></ul></nav><main><h1>知识笔记</h1>
+<p>大地电磁、贝叶斯反演与数学基础的学习笔记。公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。笔记源文件在仓库 <code>notes/</code> 下，更新理解后修改源文件、推送，网站自动重新部署。</p><h2>数学基础</h2><ul class="index-list"><li><a href="math/conjugate-gradient.html">共轭梯度法（CG）推导要点</a></li><li><a href="math/ldlt-bayesian-inversion.html">LDL^T 与贝叶斯反演：解方程的那一步</a></li><li><a href="math/matrix-calculus.html">矩阵求导速查表：从求和式到贝叶斯反演</a></li><li><a href="math/svd.html">奇异值分解（SVD）原理</a></li></ul><h2>概率与贝叶斯</h2><ul class="index-list"><li><a href="bayes/gpml-ch2-regression.html">GPML 第 2 章：高斯过程回归</a></li></ul><h2>大地电磁</h2><ul class="index-list"><li><a href="mt/ni-rb.html">NI-RB：非侵入式降阶基代理模型</a></li></ul></main></div></body></html>
