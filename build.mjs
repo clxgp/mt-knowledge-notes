@@ -175,7 +175,7 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 
 const indexBody = `<h1>知识笔记</h1>
-<p>笔记按五类分组：<strong>方法类</strong>（LU 分解、共轭梯度法）；<strong>数学物理方程与计算电磁学</strong>（七本书整合精炼的八章系列：PDE 分类与 Maxwell 表述、三类典型方程、分离变量与特殊函数、Green 函数与矩量法、变分与有限元、FDTD、方法对比与混合法、落到大地电磁扩散正演）；<strong>概率与贝叶斯</strong>（高斯过程回归、电磁贝叶斯反演）；<strong>大地电磁</strong>（NI-RB 代理模型，以及 SSDR 三维反演与 EFDO 跨维贝叶斯反演两篇论文的数学原理）；<strong>地质解释判据手册</strong>（《大地电磁电性异常与地质成因理论模型综合判据手册》总览与九章，附 CSV 判据数据表下载）。左侧目录可按类展开/收起并独立滚动，展开状态会被记住；公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
+<p>笔记按五类分组：<strong>方法类</strong>（LU 分解、共轭梯度法、奇异值分解 SVD）；<strong>数学物理方程与计算电磁学</strong>（七本书整合精炼的八章系列：PDE 分类与 Maxwell 表述、三类典型方程、分离变量与特殊函数、Green 函数与矩量法、变分与有限元、FDTD、方法对比与混合法、落到大地电磁扩散正演）；<strong>概率与贝叶斯</strong>（高斯过程回归、电磁贝叶斯反演）；<strong>大地电磁</strong>（NI-RB 代理模型，以及 SSDR 三维反演与 EFDO 跨维贝叶斯反演两篇论文的数学原理）；<strong>地质解释判据手册</strong>（《大地电磁电性异常与地质成因理论模型综合判据手册》总览与九章，附 CSV 判据数据表下载）。左侧目录可按类展开/收起并独立滚动，展开状态会被记住；公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
   CATEGORIES.map(([dir, label]) => {
     const items = notes.filter(n => n.dir === dir);
     return `<details class="index-cat" open><summary><span class="index-cat-label">${label}</span>` +
