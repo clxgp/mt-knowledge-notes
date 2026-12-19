@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>判据手册第1章：框架、分类树与编号体系 · 知识笔记</title><style>
+:root{--ink:#1c2733;--muted:#5b6b7a;--accent:#0e6e6e;--bg:#f4f6f8;--card:#fff;--line:#dde4ea}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+.layout{display:flex;max-width:1180px;margin:0 auto;gap:28px;padding:28px 20px}
+nav{width:250px;flex:none;position:sticky;top:28px;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+nav .home{font-size:20px;font-weight:700;color:var(--accent);text-decoration:none}
+nav h3{font-size:13px;color:var(--muted);letter-spacing:.12em;margin:20px 0 6px}
+nav ul{list-style:none;margin:0;padding:0}nav li{margin:4px 0}
+nav li a{color:var(--ink);text-decoration:none;font-size:15px}
+nav li a:hover{color:var(--accent)}nav li a.active{color:var(--accent);font-weight:700}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 42px}
+h1{font-size:27px;line-height:1.4;margin:0 0 18px}h2{font-size:20px;margin:30px 0 10px;color:#123}
+blockquote{border-left:4px solid var(--accent);background:#eef6f6;margin:16px 0;padding:10px 18px;border-radius:0 10px 10px 0}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 14px}
+.math-display{overflow-x:auto;text-align:center;margin:16px 0;padding:4px 0}
+mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
+.math-display mjx-container[jax="SVG"]{display:block}
+code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0f1c26;color:#e6eef4;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+main img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:10px}
+a{color:var(--accent)}
+.index-list{list-style:none;padding:0}.index-list li{margin:10px 0;font-size:17px}
+.cat{color:var(--muted);font-size:13px;margin-left:8px}
+@media(max-width:820px){.layout{flex-direction:column;padding:14px}nav{width:auto;position:static}main{padding:22px 18px}}
+</style></head>
+<body><div class="layout"><nav><a class="home" href="../index.html">知识笔记</a><h3>数学基础</h3><ul><li><a href="../math/conjugate-gradient.html">共轭梯度法：从二次泛函到预条件改进</a></li><li><a href="../math/lu-decomposition.html">LU 分解：从三角方程组到 Crout 公式、选主元与 LDLᵀ</a></li></ul><h3>数学物理方程与计算电磁学</h3><ul><li><a href="../cem/01-overview-maxwell-formulations.html">第1章 总纲：七本书的知识地图与 Maxwell 方程的数学表述</a></li><li><a href="../cem/02-three-equations-wellposedness.html">第2章 三类典型方程与定解问题：波动、热传导、调和</a></li><li><a href="../cem/03-separation-special-functions.html">第3章 分离变量与特殊函数：从本征值问题到 Bessel 与 Legendre</a></li><li><a href="../cem/04-green-function-mom.html">第4章 Green 函数与矩量法：从点源响应到积分方程离散</a></li><li><a href="../cem/05-variational-fem.html">第5章 变分原理与有限元：从弱形式到棱边元</a></li><li><a href="../cem/06-fdtd.html">第6章 有限差分与 FDTD：Yee 网格、稳定性与数值色散</a></li><li><a href="../cem/07-method-comparison-hybrid.html">第7章 三大方法对比与混合法：MoM、FEM、FDTD 何时用谁</a></li><li><a href="../cem/08-mt-diffusion-forward.html">第8章 落到大地电磁：扩散方程、交错网格正演与反演接口</a></li></ul><h3>概率与贝叶斯</h3><ul><li><a href="../bayes/gpml-ch2-regression.html">高斯过程回归（GPML 第 2 章全内容）</a></li><li><a href="../bayes/mt-bayesian-inversion.html">电磁贝叶斯反演及基础原理</a></li></ul><h3>大地电磁</h3><ul><li><a href="../mt/efdo-transdimensional-bayesian.html">扩展傅里叶 DeepONet 与二维跨维贝叶斯大地电磁反演</a></li><li><a href="../mt/ni-rb.html">论文中 NI-RB 的数学物理原理</a></li><li><a href="../mt/ssdr-3d-inversion.html">解空间降维（SSDR）三维大地电磁反演：数学原理与手算</a></li></ul><h3>地质解释判据手册</h3><ul><li><a href="../geo/00-overview.html">大地电磁电性异常与地质成因判据手册：总览</a></li><li><a class="active" href="../geo/01-framework.html">判据手册第1章：框架、分类树与编号体系</a></li><li><a href="../geo/02-anomaly-conduction.html">判据手册第2章：电性异常与导电机制</a></li><li><a href="../geo/03-rock-mineral-assemblages.html">判据手册第3章：岩石、矿物与岩性组合</a></li><li><a href="../geo/04-genetic-models.html">判据手册第4章：地质成因理论模型</a></li><li><a href="../geo/05-mineral-systems.html">判据手册第5章：成矿体系</a></li><li><a href="../geo/06-borehole-logging.html">判据手册第6章：钻孔、岩心与测井判据</a></li><li><a href="../geo/07-multi-source-discrimination.html">判据手册第7章：多源综合鉴别</a></li><li><a href="../geo/08-cross-index-cases.html">判据手册第8章：交叉索引与案例查询</a></li><li><a href="../geo/09-references.html">判据手册第9章：14篇论文完整文献信息</a></li></ul></nav><main><h1>判据手册第1章：框架、分类树与编号体系</h1><svg style="display:none"><defs></defs></svg><blockquote>
+<p>定位：工具书与可查询数据库，而非单次地质解释报告。<br>当前重点应用：西藏玉龙斑岩铜矿成矿系统、ModEM 三维反演、0–2 km 浅部结构。<br>基本立场：电性异常与地质体之间是多对多关系；任何解释必须经过观测、反演、电性结构、导电机制、物质组成、地质作用、成因模型和独立验证八个层次。</p>
+</blockquote>
+<hr>
+<h1>1. 手册总目录</h1>
+<h2>第 0 章 使用说明与解释规范</h2>
+<ul>
+<li>0.1 手册目标、适用范围与不适用范围</li>
+<li>0.2 八层分层解释原则</li>
+<li>0.3 多解性与候选模型保留原则</li>
+<li>0.4 观测事实、实验结果、理论推导、地质推断与待验证假说的区分</li>
+<li>0.5 证据等级：必要条件、强支持、一般支持、非特异性、反对、排除、缺失</li>
+<li>0.6 电阻率分级的相对性：背景值、对比度、尺度和深度</li>
+<li>0.7 样品电阻率、测井电阻率、视电阻率与反演模型电阻率的尺度差异</li>
+<li>0.8 查询方法：由异常查地质体、由岩性查电性、由成矿系统查判据、由钻孔查模型</li>
+<li>0.9 编号、版本、文献核验与条目更新规则</li>
+</ul>
+<h2>第 1 章 大地电磁数据、反演与模型可靠性</h2>
+<ul>
+<li>1.1 MT/AMT 观测原理、阻抗张量、倾子、相位与视电阻率</li>
+<li>1.2 时间序列处理、远参考、稳健估计与噪声识别</li>
+<li>1.3 维数性、电性主轴、相位张量与三维效应</li>
+<li>1.4 静态位移、电流畸变与地形效应</li>
+<li>1.5 ModEM 正演、目标函数、正则化与非线性共轭梯度</li>
+<li>1.6 网格设计、扩边、先验模型与初始模型</li>
+<li>1.7 误差下限、数据权重、RMS 与分测点/分周期拟合评价</li>
+<li>1.8 灵敏度、分辨率、探测深度与可靠性掩膜</li>
+<li>1.9 异常删除/替换试验、合成模型恢复试验与替代模型试验</li>
+<li>1.10 反演模型进入地质解释前的准入清单</li>
+</ul>
+<h2>第 2 章 电性异常分类体系</h2>
+<ul>
+<li>2.1 绝对电阻率与相对电阻率对比</li>
+<li>2.2 极低阻、低阻、中低阻、中阻、中高阻、高阻与极高阻</li>
+<li>2.3 高低阻接触带、梯度带与电性突变带</li>
+<li>2.4 层状、透镜状、柱状、陡倾带状、团块状与壳状异常</li>
+<li>2.5 深部大规模高导层</li>
+<li>2.6 高阻背景中的局部低阻与低阻背景中的局部高阻</li>
+<li>2.7 多层高低阻相间结构</li>
+<li>2.8 电性各向异性</li>
+<li>2.9 异常埋深、规模、产状、连续性与空间关系描述规范</li>
+<li>2.10 异常中性命名与可靠性分级</li>
+</ul>
+<h2>第 3 章 岩石物理与导电机制</h2>
+<ul>
+<li>3.1 电子导电：金属、硫化物、磁铁矿与石墨</li>
+<li>3.2 孔隙流体离子导电与 Archie 定律</li>
+<li>3.3 裂隙流体导电与裂隙连通性</li>
+<li>3.4 黏土矿物表面导电与双电层</li>
+<li>3.5 熔体导电、含水量、温度与晶体含量</li>
+<li>3.6 高温热激活导电与 Arrhenius 关系</li>
+<li>3.7 含氢缺陷、质子导电与小极化子导电</li>
+<li>3.8 有效介质理论与 Hashin–Shtrikman 界限</li>
+<li>3.9 渗流理论、体积分数阈值与导电网络</li>
+<li>3.10 多相复合导电与各向异性</li>
+<li>3.11 温度、压力、孔隙度、饱和度、盐度与连通性的控制作用</li>
+<li>3.12 从微观机制到宏观电阻率的升尺度方法</li>
+</ul>
+<h2>第 4 章 岩石、矿物与物性数据库</h2>
+<ul>
+<li>4.1 岩浆岩</li>
+<li>4.2 沉积岩</li>
+<li>4.3 变质岩</li>
+<li>4.4 构造岩</li>
+<li>4.5 热液蚀变岩</li>
+<li>4.6 金属与非金属矿物</li>
+<li>4.7 风化与氧化产物</li>
+<li>4.8 每类岩矿体的组成、结构、形成条件、物性与测井响应</li>
+<li>4.9 岩性组合、共生关系与接触关系</li>
+</ul>
+<h2>第 5 章 地质作用与成因理论模型</h2>
+<ul>
+<li>5.1 岩浆作用模型</li>
+<li>5.2 沉积作用模型</li>
+<li>5.3 变质作用模型</li>
+<li>5.4 构造作用模型</li>
+<li>5.5 流体与热液作用模型</li>
+<li>5.6 表生风化、氧化、淋滤与次生富集模型</li>
+<li>5.7 深部高导体成因模型</li>
+<li>5.8 模型适用条件、争议与可证伪预测</li>
+</ul>
+<h2>第 6 章 成矿体系与蚀变分带</h2>
+<ul>
+<li>6.1 斑岩型 Cu-Mo-Au 矿床</li>
+<li>6.2 矽卡岩型矿床</li>
+<li>6.3 浅成低温热液型 Au-Ag 矿床</li>
+<li>6.4 造山型金矿床</li>
+<li>6.5 岩浆铜镍硫化物矿床</li>
+<li>6.6 火山成因块状硫化物矿床</li>
+<li>6.7 沉积喷流型与密西西比河谷型矿床</li>
+<li>6.8 铁氧化物铜金矿床</li>
+<li>6.9 热液脉型与花岗岩相关钨锡矿床</li>
+<li>6.10 稀有金属伟晶岩型、沉积型与变质改造型矿床</li>
+<li>6.11 表生氧化与次生富集</li>
+<li>6.12 各成矿体系的蚀变分带、电性结构与鉴别判据</li>
+</ul>
+<h2>第 7 章 斑岩铜矿成矿系统专题</h2>
+<ul>
+<li>7.1 岩浆源区、熔体演化与流体出溶</li>
+<li>7.2 侵入体形态、接触带与控矿构造</li>
+<li>7.3 钾化、绢英岩化、泥化、高级泥化与青磐岩化</li>
+<li>7.4 硫化物种类、赋存状态、连通性与电性响应</li>
+<li>7.5 高阻核、低阻壳、梯度带与矿化富集部位</li>
+<li>7.6 古热液通道与现今含水断裂的区分</li>
+<li>7.7 风化氧化、淋滤帽与次生富集的电性改造</li>
+<li>7.8 剥蚀程度与系统保存深度判断</li>
+<li>7.9 玉龙矿区 0–2 km ModEM 模型解释模板</li>
+</ul>
+<h2>第 8 章 钻孔、岩心与测井解释</h2>
+<ul>
+<li>8.1 深度校正、钻孔偏斜与坐标统一</li>
+<li>8.2 岩心编录与直接揭露证据</li>
+<li>8.3 电阻率与激电测井</li>
+<li>8.4 自然伽马与能谱伽马测井</li>
+<li>8.5 自然电位测井</li>
+<li>8.6 密度、中子与声波测井</li>
+<li>8.7 磁化率测井</li>
+<li>8.8 井温与成像测井</li>
+<li>8.9 测井岩性识别、地层划分与蚀变分带</li>
+<li>8.10 岩心物性测量与测井标定</li>
+<li>8.11 测井升尺度、电导合成与 ModEM 单元对比</li>
+<li>8.12 钻孔留出验证与预测检验</li>
+</ul>
+<h2>第 9 章 多源资料综合鉴别</h2>
+<ul>
+<li>9.1 MT、直流电阻率与激发极化</li>
+<li>9.2 重力与磁法</li>
+<li>9.3 地震速度与衰减</li>
+<li>9.4 地球化学与同位素</li>
+<li>9.5 矿物组合、岩石结构与蚀变分带</li>
+<li>9.6 流体包裹体与年代学</li>
+<li>9.7 钻孔与测井</li>
+<li>9.8 必要、支持、反对与排除证据的组织方法</li>
+<li>9.9 易混淆模型的最小鉴别证据组合</li>
+</ul>
+<h2>第 10 章 典型案例库</h2>
+<ul>
+<li>10.1 藏南高导层：部分熔融与含水流体鉴别</li>
+<li>10.2 火山系统：盐水、冷却岩浆与富晶体岩浆房</li>
+<li>10.3 断裂带导体：流体、黏土断层泥与渗透性</li>
+<li>10.4 风化地形：红土、黏土风化层与新鲜基岩</li>
+<li>10.5 矿床岩石物理：蚀变、硫化物与物性组合</li>
+<li>10.6 钻孔测井：地层、岩性与层界不确定性</li>
+<li>10.7 玉龙斑岩铜矿：待实测资料填充的试点案例</li>
+</ul>
+<h2>第 11 章 查询、推理与预测工作流</h2>
+<ul>
+<li>11.1 由电性异常出发的查询流程</li>
+<li>11.2 由钻孔岩性出发的查询流程</li>
+<li>11.3 由成矿系统出发的预测流程</li>
+<li>11.4 候选模型生成、排序与保留规则</li>
+<li>11.5 替代模型与不确定性表达</li>
+<li>11.6 下一步验证工作设计</li>
+<li>11.7 论文结果、讨论与结论的写法规范</li>
+</ul>
+<h2>第 12 章 数据库与附录</h2>
+<ul>
+<li>12.1 数据表结构与字段字典</li>
+<li>12.2 编号与交叉索引</li>
+<li>12.3 文献与 DOI 核验记录</li>
+<li>12.4 术语表与符号表</li>
+<li>12.5 单位、坐标、深度与电阻率表示规范</li>
+<li>12.6 条目模板与质量审查清单</li>
+</ul>
+<hr>
+<h1>2. 知识分类树</h1>
+<pre><code class="language-text">大地电磁地质解释知识体系
+├─ L1 观测与反演
+│  ├─ 原始时间序列与阻抗数据
+│  ├─ 数据质量与误差模型
+│  ├─ ModEM 网格、先验与正则化
+│  ├─ 拟合、灵敏度与分辨率
+│  └─ 模型可靠性与替代模型
+├─ L2 电性异常
+│  ├─ 电阻率等级与相对对比
+│  ├─ 几何形态与产状
+│  ├─ 空间连续性与接触关系
+│  ├─ 各向异性
+│  └─ 异常可靠性
+├─ L3 导电机制
+│  ├─ 电子导电
+│  ├─ 孔隙/裂隙流体离子导电
+│  ├─ 黏土表面导电
+│  ├─ 熔体与高温导电
+│  ├─ 质子/小极化子导电
+│  └─ 多相介质与渗流网络
+├─ L4 物质组成
+│  ├─ 岩石
+│  ├─ 矿物
+│  ├─ 流体与熔体
+│  ├─ 蚀变组合
+│  └─ 岩性组合与接触关系
+├─ L5 地质作用
+│  ├─ 岩浆作用
+│  ├─ 沉积作用
+│  ├─ 变质作用
+│  ├─ 构造作用
+│  ├─ 热液作用
+│  └─ 表生作用
+├─ L6 成因模型
+│  ├─ 区域动力学模型
+│  ├─ 岩浆—热液模型
+│  ├─ 成矿系统模型
+│  ├─ 深部高导体模型
+│  └─ 争议与替代模型
+├─ L7 独立证据
+│  ├─ 钻孔与岩心
+│  ├─ 测井与岩石物理
+│  ├─ 重磁震与激电
+│  ├─ 地化、同位素与年代学
+│  └─ 矿物学与流体包裹体
+└─ L8 预测与决策
+   ├─ 深部与外围隐伏体预测
+   ├─ 钻探靶区排序
+   ├─ 验证工作设计
+   └─ 不确定性与风险表达
+</code></pre>
+<p>分类原则：导电机制、物质组成、地质作用、矿床类型和动力学背景分属不同层级，不得混编。同一条目可通过交叉索引连接多个层级，但主分类只能有一个。</p>
+<hr>
+<h1>3. 编号规则</h1>
+<h2>3.1 实体编号</h2>
+<table>
+<thead>
+<tr>
+<th>前缀</th>
+<th>实体</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EA</td>
+<td>电性异常</td>
+<td>EA-COND-001</td>
+</tr>
+<tr>
+<td>CM</td>
+<td>导电机制</td>
+<td>CM-SULF-001</td>
+</tr>
+<tr>
+<td>RM</td>
+<td>岩石或矿物</td>
+<td>RM-ALT-PHY-001</td>
+</tr>
+<tr>
+<td>LA</td>
+<td>岩性组合</td>
+<td>LA-POR-001</td>
+</tr>
+<tr>
+<td>GM</td>
+<td>地质成因模型</td>
+<td>GM-MAG-001</td>
+</tr>
+<tr>
+<td>MS</td>
+<td>成矿体系</td>
+<td>MS-POR-CU-001</td>
+</tr>
+<tr>
+<td>BH</td>
+<td>钻孔深度区间</td>
+<td>BH-YL-ZK01-0300-0350</td>
+</tr>
+<tr>
+<td>LG</td>
+<td>测井响应类型</td>
+<td>LG-GR-K-001</td>
+</tr>
+<tr>
+<td>EV</td>
+<td>验证证据</td>
+<td>EV-IP-001</td>
+</tr>
+<tr>
+<td>RF</td>
+<td>文献</td>
+<td>RF-2022-GJI-001</td>
+</tr>
+<tr>
+<td>CS</td>
+<td>案例</td>
+<td>CS-YL-001</td>
+</tr>
+<tr>
+<td>UC</td>
+<td>不确定性/替代模型</td>
+<td>UC-YL-C1-001</td>
+</tr>
+</tbody></table>
+<p>编号一经发布不得复用。条目合并或废弃时保留旧编号并指向新编号。</p>
+<h2>3.2 关系编号</h2>
+<p>多对多关系单独编号，避免把候选解释写死在实体条目中：</p>
+<ul>
+<li>REL-EA-CM：异常—导电机制</li>
+<li>REL-CM-RM：导电机制—岩矿体</li>
+<li>REL-RM-GM：岩矿体—成因模型</li>
+<li>REL-GM-MS：成因模型—成矿体系</li>
+<li>REL-EA-EV：异常—验证证据</li>
+<li>REL-BH-RM：钻孔区间—岩性/矿物</li>
+<li>REL-BH-EA：钻孔区间—电性异常</li>
+</ul>
+<p>每条关系必须记录支持等级、适用条件、证据来源和不确定性。</p>
+<hr>
+<h1>4. 数据库表与字段设计</h1>
+<h2>4.1 通用字段</h2>
+<p>所有实体表均包含：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>id</td>
+<td>唯一编号</td>
+</tr>
+<tr>
+<td>name_cn / name_en</td>
+<td>中英文名称</td>
+</tr>
+<tr>
+<td>aliases</td>
+<td>同义词与旧称</td>
+</tr>
+<tr>
+<td>category_path</td>
+<td>分类树路径</td>
+</tr>
+<tr>
+<td>definition</td>
+<td>定义</td>
+</tr>
+<tr>
+<td>description</td>
+<td>完整说明</td>
+</tr>
+<tr>
+<td>applicable_conditions</td>
+<td>适用条件</td>
+</tr>
+<tr>
+<td>limitations</td>
+<td>局限性</td>
+</tr>
+<tr>
+<td>evidence_level</td>
+<td>证据等级</td>
+</tr>
+<tr>
+<td>confidence_basis</td>
+<td>可信度依据，不使用无依据概率</td>
+</tr>
+<tr>
+<td>references</td>
+<td>文献编号列表</td>
+</tr>
+<tr>
+<td>version</td>
+<td>条目版本</td>
+</tr>
+<tr>
+<td>updated_at</td>
+<td>更新时间</td>
+</tr>
+<tr>
+<td>reviewer_status</td>
+<td>未核验/已核验/争议中</td>
+</tr>
+</tbody></table>
+<h2>4.2 表 1：电阻率异常与候选地质体对应表</h2>
+<p>字段：异常编号、异常类型、绝对电阻率范围、背景电阻率、对比度、埋深、规模、几何形态、走向、倾向、倾角、横向连续性、垂向连续性、与地层/断裂/岩体关系、灵敏度、反演可靠性、候选导电机制、候选地质体、替代解释、鉴别证据、参考文献。</p>
+<h2>4.3 表 2：岩矿体物性及导电机制表</h2>
+<p>字段：岩矿体编号、名称、矿物组成、结构构造、电阻率范围、测量温度、压力、含水状态、孔隙度、饱和度、流体盐度、导电相体积分数、连通性、主导电机制、次导电机制、密度、磁化率、波速、极化率、数据来源、实验条件。</p>
+<h2>4.4 表 3：岩石矿物与形成环境对应表</h2>
+<p>字段：岩矿体编号、分类、原岩或物质来源、形成温度、压力、深度、氧逸度、流体性质、构造背景、共生组合、蚀变组合、成矿关系、鉴别标志、指示意义。</p>
+<h2>4.5 表 4：岩矿体与地质成因理论模型对应表</h2>
+<p>字段：岩矿体编号、成因模型编号、关系类型、必要条件、形成过程、适用范围、支持证据、反对证据、争议、预测意义。</p>
+<h2>4.6 表 5：地质理论模型详细档案表</h2>
+<p>字段：模型编号、模型名称、所属层级、理论基础、物质来源、能量来源、迁移机制、沉淀/形成机制、时空演化、构造背景、典型产物、电性响应、其他地球物理响应、地球化学响应、适用条件、争议、代表实例。</p>
+<h2>4.7 表 6：不同成因模型鉴别判据表</h2>
+<p>字段：模型 A、模型 B、共同表现、关键差异、最小鉴别证据、强支持证据、排除证据、缺失证据、判别流程、典型误判。</p>
+<h2>4.8 表 7：钻孔岩性及测井响应解释表</h2>
+<p>字段：钻孔编号、深度起止、岩心编录、岩性、矿物组成、蚀变类型与强度、硫化物种类与连通性、裂隙、氧化程度、电阻率测井、IP、自然伽马、K/Th/U、自然电位、密度、声波、中子、磁化率、井温、成像特征、化验结果、解释可信度、接触关系、成因模型、ModEM 约束、预测意义。</p>
+<h2>4.9 表 8：典型岩性组合与地质背景对应表</h2>
+<p>字段：组合编号、岩性序列、接触关系、穿切关系、矿物共生、蚀变分带、形成环境、构造背景、候选成因模型、鉴别证据、反例。</p>
+<h2>4.10 表 9：成矿体系及蚀变分带判据表</h2>
+<p>字段：成矿体系编号、成矿元素组合、岩浆/流体来源、迁移机制、沉淀机制、控矿构造、围岩、蚀变分带、矿物组合、电性结构、重磁震响应、地化异常、剥蚀程度标志、找矿预测。</p>
+<h2>4.11 表 10：多源地球物理与地球化学验证表</h2>
+<p>字段：候选模型、MT、直流电阻率、IP、重力、磁法、地震速度、地震衰减、元素组合、同位素、矿物组合、流体包裹体、年代学、钻孔测井、证据等级、缺失证据。</p>
+<h2>4.12 表 11：典型实例与参考文献索引表</h2>
+<p>字段：案例编号、地区、地质背景、数据类型、反演方法、关键异常、作者解释、独立验证、争议、文献编号、作者、年份、题名、期刊、DOI、核验状态、可迁移判据、不可直接迁移的参数。</p>
+<h2>4.13 表 12：地质解释不确定性及替代模型表</h2>
+<p>字段：解释对象、首选模型、替代模型、共同证据、差异证据、数据分辨率限制、正则化影响、尺度效应、缺失资料、验证方法、若预测失败需如何修正。</p>
+<hr>
+<h1>5. 表间关联关系</h1>
+<pre><code class="language-text">表1 电性异常 ──多对多── 表2 导电机制/岩矿体物性
+表2 岩矿体 ──多对多── 表3 形成环境
+表2 岩矿体 ──多对多── 表4 成因模型关系
+表4 ──引用── 表5 模型档案
+表5 模型 ──两两比较── 表6 鉴别判据
+表7 钻孔区间 ──标定── 表1/表2/表8
+表8 岩性组合 ──约束── 表5/表9
+表9 成矿体系 ──引用── 表5/表6/表10
+表10 验证证据 ──评价── 表1/表5/表9
+表11 案例与文献 ──支撑── 全部表
+表12 不确定性 ──审查── 全部解释结论
+</code></pre>
+<p>核心查询链：</p>
+<pre><code class="language-text">EA 异常 → CM 导电机制 → RM 岩矿体 → LA 岩性组合
+→ GM 成因模型 → MS 成矿体系 → EV 验证证据 → UC 替代模型
+</code></pre>
+<p>反向查询链：</p>
+<pre><code class="language-text">BH 钻孔区间 → RM 岩性/蚀变 → CM 导电机制
+→ EA 预期电性异常 → ModEM 模型对比 → 预测修正
+</code></pre>
+<hr>
+<h1>6. 论文例证如何挂入手册</h1>
+<p>前面 14 篇论文不作为孤立文献列表，而作为判据条目的例证：</p>
+<table>
+<thead>
+<tr>
+<th>文献例证</th>
+<th>挂入章节</th>
+<th>提炼判据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Li 等，GJI，藏南熔体/流体</td>
+<td>2.5、3.5、5.7、10.1</td>
+<td>高导层多解；电导等效；需地震与岩石学鉴别</td>
+</tr>
+<tr>
+<td>North Anatolian Fault，GJI</td>
+<td>2.4、5.4、9.9</td>
+<td>导体边界与断裂分支；高阻闭锁段；流体/熔体比例换算</td>
+</tr>
+<tr>
+<td>Aizawa 等，GJI，九重火山</td>
+<td>2.4、5.5、7.6</td>
+<td>近直立导体、浅部黏土层、导体边缘通道</td>
+</tr>
+<tr>
+<td>Southern San Andreas，GJI</td>
+<td>2.2、3.3、5.4</td>
+<td>断裂导体、孔隙度/盐水估算、替代几何模型</td>
+</tr>
+<tr>
+<td>Pommier 等，G3，维苏威</td>
+<td>3.5、5.1、10.2</td>
+<td>浅层盐水强低阻；冷却/富晶体岩浆可高阻</td>
+</tr>
+<tr>
+<td>Magma Reservoir，G3</td>
+<td>3.5、5.7</td>
+<td>熔体比例、温度、含水量热力学耦合</td>
+</tr>
+<tr>
+<td>Mendoza &amp; Dahlin，Near Surface Geophysics</td>
+<td>2.2、5.6、7.7</td>
+<td>红土、黏土风化层、新鲜基岩与石英脉电性分层</td>
+</tr>
+<tr>
+<td>Rossi 等，Near Surface Geophysics</td>
+<td>8.3、8.9、9.1</td>
+<td>电阻率+IP+钻孔岩性联合分层</td>
+</tr>
+<tr>
+<td>Morrow 等，JGR Solid Earth，SAFOD</td>
+<td>3.4、5.4、8.10</td>
+<td>黏土断层泥低阻低渗透；岩心—测井一致性</td>
+</tr>
+<tr>
+<td>Regnet 等，JGR Solid Earth</td>
+<td>8.9、8.10、表8</td>
+<td>岩心、测井、微观结构与层序地层综合解释</td>
+</tr>
+<tr>
+<td>Wei 等，JGR Solid Earth，Archie</td>
+<td>3.2、8.3</td>
+<td>饱和度、孔隙结构与 Archie 指数物理含义</td>
+</tr>
+<tr>
+<td>Well-logging method，Geophysics</td>
+<td>8.3–8.8</td>
+<td>多测井组合、能谱伽马与岩性识别</td>
+</tr>
+<tr>
+<td>Jahani 等，Geophysics</td>
+<td>8.9、表12</td>
+<td>层界与电阻率解释不确定性量化</td>
+</tr>
+<tr>
+<td>Santa Maria，Geophysical Prospecting</td>
+<td>4.5、6.12、8.10</td>
+<td>岩心物性库、蚀变矿物与充电率判据</td>
+</tr>
+</tbody></table>
+<p>文献条目进入正式数据库前，必须逐条核验作者、年份、题名、期刊和 DOI；未核验字段标记为待核验，不得补造。</p>
+<hr>
+<h1>7. 玉龙试点案例的字段填充顺序</h1>
+<p>案例编号：CS-YL-001。</p>
+<p>第一批只填可核查事实，不提前写结论：</p>
+<ol>
+<li>测区范围、测点分布、周期范围与数据质量；</li>
+<li>ModEM 网格、先验模型、误差下限、正则化与 RMS；</li>
+<li>灵敏度掩膜和 0–2 km 可靠解释范围；</li>
+<li>中性命名的电性异常清单；</li>
+<li>已有钻孔、岩心、测井和化验资料清单；</li>
+<li>地表氧化/蚀变样品的位置、原位或转石属性；</li>
+<li>每个异常的候选导电机制与替代模型；</li>
+<li>每个候选模型尚缺的鉴别证据。</li>
+</ol>
+<p>完成上述填充后，再进入第二阶段：电阻率异常与岩石物理导电机制数据库。</p>
+<hr>
+<h1>8. 第一阶段验收标准</h1>
+<ul>
+<li>目录覆盖观测、反演、异常、机制、物质、作用、模型、成矿、钻孔、验证和预测；</li>
+<li>分类树不混淆导电机制、矿床类型与动力学背景；</li>
+<li>12 张表均有主键、外键和证据字段；</li>
+<li>每种异常、岩矿体、机制和模型均可唯一编号并交叉查询；</li>
+<li>每条解释关系均可记录适用条件、支持等级、反对证据和文献来源；</li>
+<li>玉龙案例可作为首个完整试点填入同一结构；</li>
+<li>未核验文献和数值不进入正式判据，只进入待核验清单。</li>
+</ul>
+</main></div></body></html>

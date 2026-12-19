@@ -1,0 +1,16 @@
+﻿id,name,elements,source,migration_precipitation,alteration_minerals,electrical_pattern,ip_magnetic_gravity,discriminating_evidence,genetic_model_ids
+MS-POR-001,斑岩Cu-Mo-Au,Cu-Mo-Au,岩浆流体,侵位出溶冷却混合,钾化绢英岩化泥化青磐岩化,高阻核低阻壳梯度带,壳IP高核磁高,侵入体蚀变分带Cu-Mo年龄,GM-MAG-008
+MS-SKA-001,矽卡岩,Cu-Pb-Zn-W-Sn-Fe,侵入热液碳酸盐,接触交代,石榴子石辉石磁铁矿,接触带高低阻团块,IP高磁可极高,碳酸盐接触矽卡岩矿物,GM-MET-002
+MS-EPI-001,浅成低温Au-Ag,Au-Ag,岩浆大气降水,沸腾混合冷却,高级泥化或冰长石绢云母,硅质高阻帽黏土低阻,IP中高磁低,Au-Ag蚀变矿物脉体,GM-HYD-006;GM-HYD-007
+MS-ORO-001,造山型金,Au-As-Sb,变质深部流体,剪切带迁移沉淀,绢云母碳酸盐化,剪切低阻石英高阻脉,IP中,剪切组构Au-As,GM-MET-003;GM-HYD-002
+MS-MAG-001,岩浆Cu-Ni硫化物,Cu-Ni-PGE,镁铁质岩浆,硫化物熔离堆积,橄榄石辉石硫化物,强低阻团块,IP高强磁密度高,超镁铁质Ni-Cu-PGE,GM-MAG-003
+MS-VMS-001,火山块状硫化物,Cu-Zn-Pb-Au-Ag,海底热液,喷流沉淀,绿泥石绢云母蚀变,层状极低阻透镜,IP高,火山层序块状硫化物,GM-HYD-005
+MS-SEDEX-001,沉积喷流Pb-Zn,Pb-Zn-Ba,盆地卤水,断裂上涌海底沉淀,层状硫化物重晶石,层状低阻加通道,IP中高,沉积层序Pb-Zn-Ba,GM-SED-004
+MS-MVT-001,密西西比河谷Pb-Zn,Pb-Zn,盆地卤水,碳酸盐孔隙沉淀,白云石化,碳酸盐高阻内局部低阻,IP中高,碳酸盐低温卤水,GM-SED-004
+MS-IOCG-001,铁氧化物铜金,Fe-Cu-Au,岩浆深部流体,角砾交代沉淀,钠钙蚀变铁氧化物,低阻高阻并存,IP高强磁重力高,Fe-Cu-Au钠钙蚀变,GM-HYD-008
+MS-VEIN-001,热液脉型,多金属,多源流体,断裂迁移沉淀,石英碳酸盐蚀变晕,陡倾带状梯度,IP中高,脉体穿切蚀变晕,GM-TEC-005
+MS-GRA-001,花岗岩W-Sn,W-Sn-Mo-Bi,高分异花岗岩流体,脉体云英岩沉淀,云英岩化,高阻花岗岩脉体,IP中,云英岩W-Sn,GM-MAG-007
+MS-PEG-001,稀有金属伟晶岩,Li-Be-Nb-Ta,残余熔体,高度分异结晶,伟晶结构,高阻脉体,IP低磁低,伟晶结构稀有金属,GM-MAG-003
+MS-SED-001,沉积型,Fe-Mn-P-Al,沉积物质,沉积成岩富集,层状矿层,层状电性,不定,沉积相层序,GM-SED-001
+MS-MET-001,变质改造型,多金属,矿源层变质流体,再活化富集,变质蚀变组合,层状加剪切低阻,IP中高,矿源层变质组构,GM-MET-001;GM-MET-004
+MS-SUP-001,表生氧化次生富集,Cu-Au-Ag,氧化淋滤流体,下渗还原沉淀,氧化带辉铜矿,氧化多变富集低中阻,富集IP高磁低,垂向序列次生硫化物,GM-SUP-001;GM-SUP-002

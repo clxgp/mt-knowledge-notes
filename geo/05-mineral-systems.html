@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>判据手册第5章：成矿体系 · 知识笔记</title><style>
+:root{--ink:#1c2733;--muted:#5b6b7a;--accent:#0e6e6e;--bg:#f4f6f8;--card:#fff;--line:#dde4ea}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+.layout{display:flex;max-width:1180px;margin:0 auto;gap:28px;padding:28px 20px}
+nav{width:250px;flex:none;position:sticky;top:28px;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+nav .home{font-size:20px;font-weight:700;color:var(--accent);text-decoration:none}
+nav h3{font-size:13px;color:var(--muted);letter-spacing:.12em;margin:20px 0 6px}
+nav ul{list-style:none;margin:0;padding:0}nav li{margin:4px 0}
+nav li a{color:var(--ink);text-decoration:none;font-size:15px}
+nav li a:hover{color:var(--accent)}nav li a.active{color:var(--accent);font-weight:700}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 42px}
+h1{font-size:27px;line-height:1.4;margin:0 0 18px}h2{font-size:20px;margin:30px 0 10px;color:#123}
+blockquote{border-left:4px solid var(--accent);background:#eef6f6;margin:16px 0;padding:10px 18px;border-radius:0 10px 10px 0}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 14px}
+.math-display{overflow-x:auto;text-align:center;margin:16px 0;padding:4px 0}
+mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
+.math-display mjx-container[jax="SVG"]{display:block}
+code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0f1c26;color:#e6eef4;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+main img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:10px}
+a{color:var(--accent)}
+.index-list{list-style:none;padding:0}.index-list li{margin:10px 0;font-size:17px}
+.cat{color:var(--muted);font-size:13px;margin-left:8px}
+@media(max-width:820px){.layout{flex-direction:column;padding:14px}nav{width:auto;position:static}main{padding:22px 18px}}
+</style></head>
+<body><div class="layout"><nav><a class="home" href="../index.html">知识笔记</a><h3>数学基础</h3><ul><li><a href="../math/conjugate-gradient.html">共轭梯度法：从二次泛函到预条件改进</a></li><li><a href="../math/lu-decomposition.html">LU 分解：从三角方程组到 Crout 公式、选主元与 LDLᵀ</a></li></ul><h3>数学物理方程与计算电磁学</h3><ul><li><a href="../cem/01-overview-maxwell-formulations.html">第1章 总纲：七本书的知识地图与 Maxwell 方程的数学表述</a></li><li><a href="../cem/02-three-equations-wellposedness.html">第2章 三类典型方程与定解问题：波动、热传导、调和</a></li><li><a href="../cem/03-separation-special-functions.html">第3章 分离变量与特殊函数：从本征值问题到 Bessel 与 Legendre</a></li><li><a href="../cem/04-green-function-mom.html">第4章 Green 函数与矩量法：从点源响应到积分方程离散</a></li><li><a href="../cem/05-variational-fem.html">第5章 变分原理与有限元：从弱形式到棱边元</a></li><li><a href="../cem/06-fdtd.html">第6章 有限差分与 FDTD：Yee 网格、稳定性与数值色散</a></li><li><a href="../cem/07-method-comparison-hybrid.html">第7章 三大方法对比与混合法：MoM、FEM、FDTD 何时用谁</a></li><li><a href="../cem/08-mt-diffusion-forward.html">第8章 落到大地电磁：扩散方程、交错网格正演与反演接口</a></li></ul><h3>概率与贝叶斯</h3><ul><li><a href="../bayes/gpml-ch2-regression.html">高斯过程回归（GPML 第 2 章全内容）</a></li><li><a href="../bayes/mt-bayesian-inversion.html">电磁贝叶斯反演及基础原理</a></li></ul><h3>大地电磁</h3><ul><li><a href="../mt/efdo-transdimensional-bayesian.html">扩展傅里叶 DeepONet 与二维跨维贝叶斯大地电磁反演</a></li><li><a href="../mt/ni-rb.html">论文中 NI-RB 的数学物理原理</a></li><li><a href="../mt/ssdr-3d-inversion.html">解空间降维（SSDR）三维大地电磁反演：数学原理与手算</a></li></ul><h3>地质解释判据手册</h3><ul><li><a href="../geo/00-overview.html">大地电磁电性异常与地质成因判据手册：总览</a></li><li><a href="../geo/01-framework.html">判据手册第1章：框架、分类树与编号体系</a></li><li><a href="../geo/02-anomaly-conduction.html">判据手册第2章：电性异常与导电机制</a></li><li><a href="../geo/03-rock-mineral-assemblages.html">判据手册第3章：岩石、矿物与岩性组合</a></li><li><a href="../geo/04-genetic-models.html">判据手册第4章：地质成因理论模型</a></li><li><a class="active" href="../geo/05-mineral-systems.html">判据手册第5章：成矿体系</a></li><li><a href="../geo/06-borehole-logging.html">判据手册第6章：钻孔、岩心与测井判据</a></li><li><a href="../geo/07-multi-source-discrimination.html">判据手册第7章：多源综合鉴别</a></li><li><a href="../geo/08-cross-index-cases.html">判据手册第8章：交叉索引与案例查询</a></li><li><a href="../geo/09-references.html">判据手册第9章：14篇论文完整文献信息</a></li></ul></nav><main><h1>判据手册第5章：成矿体系</h1><svg style="display:none"><defs></defs></svg><blockquote>
+<p>成矿体系是物质来源、流体迁移、沉淀机制、构造围岩和蚀变分带的完整组合，不等同于单一矿床名称，也不等同于导电机制。<br>玉龙优先体系为斑岩 Cu-Mo 体系；其他体系主要用于鉴别和排除。</p>
+</blockquote>
+<hr>
+<h1>1. 统一字段</h1>
+<p>每个 MS 条目包含：编号、名称、成矿元素、构造背景、岩浆/流体来源、金属与硫来源、迁移机制、沉淀机制、控矿构造、围岩、蚀变分带、矿物组合、矿体形态、预期 EA 异常、CM 机制、IP/磁/重力响应、地球化学分带、剥蚀标志、鉴别证据、排除证据、预测意义、连接的 GM 模型。</p>
+<p>配套 CSV：</p>
+<ul>
+<li><code>stage5_mineral_systems.csv</code></li>
+<li><code>stage5_system_discrimination.csv</code></li>
+</ul>
+<hr>
+<h1>2. MS-POR-001 斑岩型 Cu-Mo-Au 成矿体系</h1>
+<h2>2.1 完整成因链</h2>
+<p>深部岩浆房分异并富集水、氯、硫和金属 → 浅成斑岩岩株/岩脉侵位 → 流体出溶并形成裂隙网 → 高温钾化与 Cu-Mo 沉淀 → 系统冷却、流体混合和压力状态转变 → 绢英岩化/泥化叠加 → 青磐岩化外带 → 抬升剥蚀 → 氧化淋滤与次生富集。</p>
+<h2>2.2 蚀变与矿化分带</h2>
+<ul>
+<li>核心/深部：钾化，钾长石、黑云母、石英、磁铁矿，黄铜矿、斑铜矿、辉钼矿；</li>
+<li>核心外围/上部：绢英岩化，石英、绢云母、黄铁矿，可含黄铜矿；</li>
+<li>浅部：泥化或高级泥化，高岭石、伊利石、明矾石、叶蜡石、残余石英；</li>
+<li>外围：青磐岩化，绿泥石、绿帘石、方解石、钠长石；</li>
+<li>表生：氧化淋滤帽和次生富集带。</li>
+</ul>
+<h2>2.3 预期地球物理响应</h2>
+<ul>
+<li>ModEM：中高阻核、低阻壳、接触梯度带、柱状/陡倾古通道、中阻外带；</li>
+<li>IP：绢英岩化黄铁矿壳和硫化物带高充电率，钾化核可中等至高；</li>
+<li>磁法：钾化核磁铁矿可形成磁高，绢英岩化破坏磁铁矿形成磁低环；</li>
+<li>重力：侵入体、蚀变和围岩密度差决定正负，不作单义判据；</li>
+<li>测井：钾化核 K 高、磁化率高、电阻率中高；绢英岩化壳电阻率低、IP 高、磁化率低。</li>
+</ul>
+<h2>2.4 判据与误判</h2>
+<ul>
+<li>强支持：侵入体、蚀变分带、石英网脉、Cu-Mo 品位分带、成矿年龄与侵入年龄一致；</li>
+<li>反对：低阻完全顺层碳质地层、无侵入接触、无热液脉体、元素分带不符合；</li>
+<li>误判：低阻壳中心当铜矿中心；高阻核当无矿围岩；黄铁矿 IP 高当铜品位高。</li>
+<li>预测：优先验证高阻核边缘、核壳过渡带、古通道与断裂交汇处。</li>
+</ul>
+<hr>
+<h1>3. MS-SKA-001 矽卡岩型成矿体系</h1>
+<ul>
+<li>来源：侵入体热液与碳酸盐围岩交代。</li>
+<li>矿物：石榴子石、辉石、硅灰石、透闪石、磁铁矿和 Cu-Pb-Zn-W-Sn 硫化物。</li>
+<li>形态：接触带透镜状、似层状和不规则团块。</li>
+<li>电性：致密矽卡岩高阻，磁铁矿/硫化物连通部低阻，整体极不均一。</li>
+<li>其他响应：密度高，磁化率可极高，IP 可高。</li>
+<li>鉴别：碳酸盐围岩、接触交代矿物和侵入接触。</li>
+<li>与斑岩关系：可为斑岩系统外围组成部分，不必二选一。</li>
+</ul>
+<h1>4. MS-EPI-001 浅成低温热液型 Au-Ag 体系</h1>
+<ul>
+<li>类型：高硫化型与低硫化型。</li>
+<li>高硫化：高级泥化、残余石英、明矾石、叶蜡石和高级硫化态矿物；硅质部高阻，黏土部低阻。</li>
+<li>低硫化：石英—冰长石脉、绢云母和碳酸盐；脉体高阻，蚀变围岩中低阻。</li>
+<li>形态：陡倾脉、角砾带和蚀变帽。</li>
+<li>鉴别：Au-Ag 元素组合、脉体结构、流体包裹体和蚀变矿物。</li>
+<li>玉龙关系：浅部蚀变帽可能与斑岩系统叠加，须区分独立浅成系统与斑岩顶部。</li>
+</ul>
+<h1>5. MS-ORO-001 造山型金矿体系</h1>
+<ul>
+<li>来源：变质流体或深部流体沿剪切带迁移。</li>
+<li>矿物：石英脉、黄铁矿、毒砂和自然金，碳酸盐化与绢云母化蚀变。</li>
+<li>形态：剪切带控制的脉状和透镜状矿体。</li>
+<li>电性：剪切带低阻和各向异性，石英脉局部高阻。</li>
+<li>鉴别：剪切组构、变质围岩、Au-As-Sb 组合和流体同位素。</li>
+<li>误判：剪切低阻本身不证明金矿化。</li>
+</ul>
+<h1>6. MS-MAG-001 岩浆铜镍硫化物体系</h1>
+<ul>
+<li>来源：镁铁—超镁铁质岩浆硫化物熔体分离。</li>
+<li>矿物：磁黄铁矿、镍黄铁矿、黄铜矿和橄榄石/辉石。</li>
+<li>形态：底部堆积、脉状和浸染状矿体。</li>
+<li>电性：连通硫化物强低阻、高 IP、强磁；浸染部可中阻。</li>
+<li>其他响应：密度高，磁异常强。</li>
+<li>鉴别：超镁铁质侵入体、Ni-Cu-PGE 组合和硫化物熔离结构。</li>
+</ul>
+<h1>7. MS-VMS-001 火山成因块状硫化物体系</h1>
+<ul>
+<li>来源：海底热液循环和火山活动。</li>
+<li>矿物：黄铁矿、黄铜矿、闪锌矿、方铅矿和重晶石。</li>
+<li>形态：层状块状硫化物透镜体，下伏网脉蚀变带。</li>
+<li>电性：块状硫化物极低阻、高 IP；蚀变通道低阻。</li>
+<li>鉴别：火山层序、层状矿体、喷流沉积标志和 Cu-Zn-Pb 分带。</li>
+</ul>
+<h1>8. MS-SEDEX-001 沉积喷流型 Pb-Zn 体系</h1>
+<ul>
+<li>来源：盆地卤水沿断裂上涌，在海底或沉积物中沉淀。</li>
+<li>矿物：方铅矿、闪锌矿、黄铁矿和重晶石。</li>
+<li>形态：层状、似层状矿体与下伏断裂通道。</li>
+<li>电性：层状低阻与陡倾通道低阻组合，碳质围岩可叠加。</li>
+<li>鉴别：沉积层序、Pb-Zn-Ba 组合、同生沉积结构。</li>
+</ul>
+<h1>9. MS-MVT-001 密西西比河谷型 Pb-Zn 体系</h1>
+<ul>
+<li>来源：盆地卤水迁移至碳酸盐岩孔隙和裂隙。</li>
+<li>矿物：方铅矿、闪锌矿、白云石和方解石。</li>
+<li>形态：碳酸盐层内透镜状、角砾状矿体。</li>
+<li>电性：碳酸盐高阻背景中局部低阻，硫化物连通时 IP 高。</li>
+<li>鉴别：碳酸盐围岩、低温卤水包裹体和 Pb-Zn 组合。</li>
+</ul>
+<h1>10. MS-IOCG-001 铁氧化物铜金体系</h1>
+<ul>
+<li>来源：岩浆热液或深部流体与构造角砾系统。</li>
+<li>矿物：磁铁矿/赤铁矿、黄铜矿、斑铜矿和钠钙蚀变矿物。</li>
+<li>形态：角砾带、脉状和交代团块。</li>
+<li>电性：磁铁矿和硫化物连通部低阻，赤铁矿/硅化部可高阻。</li>
+<li>其他响应：磁异常和重力异常常显著，IP 高。</li>
+<li>鉴别：Fe-Cu-Au 组合、钠钙蚀变、角砾结构和铁氧化物比例。</li>
+</ul>
+<h1>11. MS-VEIN-001 热液脉型体系</h1>
+<ul>
+<li>来源：岩浆、变质或盆地流体沿断裂迁移。</li>
+<li>矿物：石英、碳酸盐和多金属硫化物。</li>
+<li>形态：陡倾脉、网脉和角砾带。</li>
+<li>电性：脉体石英高阻，硫化物/黏土充填低阻，整体呈带状梯度。</li>
+<li>鉴别：脉体穿切、围岩蚀变晕和元素组合。</li>
+</ul>
+<h1>12. MS-GRA-001 花岗岩相关 W-Sn 体系</h1>
+<ul>
+<li>来源：高分异花岗岩流体。</li>
+<li>矿物：黑钨矿、锡石、辉钼矿、石英、云母和萤石。</li>
+<li>形态：石英脉、云英岩和接触带矿体。</li>
+<li>电性：花岗岩和石英脉高阻，云英岩/硫化物部中低阻。</li>
+<li>鉴别：高分异花岗岩、W-Sn-Mo-Bi 组合和云英岩化。</li>
+</ul>
+<h1>13. MS-PEG-001 稀有金属伟晶岩体系</h1>
+<ul>
+<li>来源：花岗质残余熔体高度分异。</li>
+<li>矿物：石英、长石、云母、锂辉石、绿柱石和钽铌矿物。</li>
+<li>形态：脉状、透镜状伟晶岩。</li>
+<li>电性：通常高阻，裂隙含水时局部降低；MT 对稀有金属本身不敏感。</li>
+<li>鉴别：伟晶结构、Li-Be-Nb-Ta 组合和花岗岩空间关系。</li>
+</ul>
+<h1>14. MS-SED-001 沉积型成矿体系</h1>
+<ul>
+<li>类型：沉积铁、锰、磷、铝土矿和砂矿等。</li>
+<li>形态：层状、似层状并受沉积相控制。</li>
+<li>电性：由层序岩性和含水状态决定，金属矿物连通时局部低阻。</li>
+<li>鉴别：沉积相、层序连续性和同生结构。</li>
+</ul>
+<h1>15. MS-MET-001 变质改造型成矿体系</h1>
+<ul>
+<li>过程：原有矿源层经变质、变形和流体再活化富集。</li>
+<li>形态：层状矿体被褶皱、剪切和脉体改造。</li>
+<li>电性：层状低阻与剪切带低阻叠加，各向异性显著。</li>
+<li>鉴别：矿源层、变质组构、多期脉体和年龄关系。</li>
+</ul>
+<h1>16. MS-SUP-001 表生氧化与次生富集体系</h1>
+<ul>
+<li>过程：原生硫化物氧化、金属淋滤下渗、还原界面沉淀。</li>
+<li>矿物：铁氧化物、次生铜矿物、辉铜矿和铜蓝。</li>
+<li>形态：水平或缓倾富集毯，位于氧化带之下。</li>
+<li>电性：氧化带干高湿低，富集带低中阻高 IP。</li>
+<li>鉴别：垂向矿物序列、品位峰、地下水位和次生交代结构。</li>
+<li>玉龙关系：是斑岩体系的表生叠加子系统，不独立替代原生斑岩模型。</li>
+</ul>
+<hr>
+<h1>17. 成矿体系电性速查表</h1>
+<table>
+<thead>
+<tr>
+<th>体系</th>
+<th>主导电性图案</th>
+<th>IP</th>
+<th>磁性</th>
+<th>最关键鉴别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>斑岩 Cu-Mo</td>
+<td>高阻核+低阻壳+梯度带</td>
+<td>壳高</td>
+<td>核高壳低</td>
+<td>侵入体+蚀变分带+Cu-Mo</td>
+</tr>
+<tr>
+<td>矽卡岩</td>
+<td>接触带高低阻团块</td>
+<td>高</td>
+<td>可极高</td>
+<td>碳酸盐+矽卡岩矿物</td>
+</tr>
+<tr>
+<td>浅成低温</td>
+<td>硅质高阻帽+黏土低阻</td>
+<td>中高</td>
+<td>低</td>
+<td>Au-Ag+高级泥化/冰长石</td>
+</tr>
+<tr>
+<td>造山型金</td>
+<td>剪切低阻+石英高阻脉</td>
+<td>中</td>
+<td>不定</td>
+<td>剪切带+Au-As</td>
+</tr>
+<tr>
+<td>岩浆 Cu-Ni</td>
+<td>强低阻团块</td>
+<td>高</td>
+<td>强</td>
+<td>超镁铁质+Ni-Cu-PGE</td>
+</tr>
+<tr>
+<td>VMS</td>
+<td>层状极低阻透镜</td>
+<td>高</td>
+<td>中</td>
+<td>火山层序+块状硫化物</td>
+</tr>
+<tr>
+<td>SEDEX</td>
+<td>层状低阻+断裂通道</td>
+<td>中高</td>
+<td>低</td>
+<td>沉积层序+Pb-Zn-Ba</td>
+</tr>
+<tr>
+<td>MVT</td>
+<td>碳酸盐高阻内局部低阻</td>
+<td>中高</td>
+<td>低</td>
+<td>碳酸盐+低温卤水</td>
+</tr>
+<tr>
+<td>IOCG</td>
+<td>低阻与高阻铁氧化物并存</td>
+<td>高</td>
+<td>强</td>
+<td>Fe-Cu-Au+钠钙蚀变</td>
+</tr>
+<tr>
+<td>热液脉型</td>
+<td>陡倾带状梯度</td>
+<td>中高</td>
+<td>不定</td>
+<td>脉体穿切+蚀变晕</td>
+</tr>
+<tr>
+<td>W-Sn</td>
+<td>高阻花岗岩+脉体</td>
+<td>中</td>
+<td>低中</td>
+<td>云英岩+W-Sn</td>
+</tr>
+<tr>
+<td>伟晶岩</td>
+<td>高阻脉体</td>
+<td>低</td>
+<td>低</td>
+<td>伟晶结构+Li-Be-Nb-Ta</td>
+</tr>
+<tr>
+<td>沉积型</td>
+<td>层状电性</td>
+<td>不定</td>
+<td>不定</td>
+<td>沉积相+层序</td>
+</tr>
+<tr>
+<td>变质改造</td>
+<td>层状+剪切低阻</td>
+<td>中高</td>
+<td>不定</td>
+<td>矿源层+变质组构</td>
+</tr>
+<tr>
+<td>表生富集</td>
+<td>氧化多变+富集低中阻</td>
+<td>富集高</td>
+<td>低</td>
+<td>垂向序列+次生硫化物</td>
+</tr>
+</tbody></table>
+<hr>
+<h1>18. 玉龙体系鉴别顺序</h1>
+<ol>
+<li>先确认斑岩体系必要证据：侵入体、蚀变分带、石英网脉、Cu-Mo 分带和年龄；</li>
+<li>再检查矽卡岩子系统：碳酸盐围岩和接触交代矿物；</li>
+<li>检查浅成低温叠加：高级泥化帽、Au-Ag 和高级硫化态矿物；</li>
+<li>检查表生子系统：氧化带、次生富集和地下水位；</li>
+<li>排除碳质沉积、断裂黏土和风化层造成的假核壳结构；</li>
+<li>其他体系只在元素组合和围岩证据出现时启用。</li>
+</ol>
+<hr>
+<h1>19. 第五阶段验收与下一步</h1>
+<p>本阶段已建立 15 个成矿体系档案、电性速查表和玉龙鉴别顺序，并连接 GM、EA、CM、RM 与 LA 编号。</p>
+<p>第六阶段将建立钻孔、岩心与测井判据数据库：深度区间、测井响应、岩性识别、接触关系、成因模型、ModEM 约束和深部预测形成完整流程。</p>
+</main></div></body></html>

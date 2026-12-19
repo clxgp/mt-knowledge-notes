@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>判据手册第4章：地质成因理论模型 · 知识笔记</title><style>
+:root{--ink:#1c2733;--muted:#5b6b7a;--accent:#0e6e6e;--bg:#f4f6f8;--card:#fff;--line:#dde4ea}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+.layout{display:flex;max-width:1180px;margin:0 auto;gap:28px;padding:28px 20px}
+nav{width:250px;flex:none;position:sticky;top:28px;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+nav .home{font-size:20px;font-weight:700;color:var(--accent);text-decoration:none}
+nav h3{font-size:13px;color:var(--muted);letter-spacing:.12em;margin:20px 0 6px}
+nav ul{list-style:none;margin:0;padding:0}nav li{margin:4px 0}
+nav li a{color:var(--ink);text-decoration:none;font-size:15px}
+nav li a:hover{color:var(--accent)}nav li a.active{color:var(--accent);font-weight:700}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 42px}
+h1{font-size:27px;line-height:1.4;margin:0 0 18px}h2{font-size:20px;margin:30px 0 10px;color:#123}
+blockquote{border-left:4px solid var(--accent);background:#eef6f6;margin:16px 0;padding:10px 18px;border-radius:0 10px 10px 0}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 14px}
+.math-display{overflow-x:auto;text-align:center;margin:16px 0;padding:4px 0}
+mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
+.math-display mjx-container[jax="SVG"]{display:block}
+code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0f1c26;color:#e6eef4;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+main img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:10px}
+a{color:var(--accent)}
+.index-list{list-style:none;padding:0}.index-list li{margin:10px 0;font-size:17px}
+.cat{color:var(--muted);font-size:13px;margin-left:8px}
+@media(max-width:820px){.layout{flex-direction:column;padding:14px}nav{width:auto;position:static}main{padding:22px 18px}}
+</style></head>
+<body><div class="layout"><nav><a class="home" href="../index.html">知识笔记</a><h3>数学基础</h3><ul><li><a href="../math/conjugate-gradient.html">共轭梯度法：从二次泛函到预条件改进</a></li><li><a href="../math/lu-decomposition.html">LU 分解：从三角方程组到 Crout 公式、选主元与 LDLᵀ</a></li></ul><h3>数学物理方程与计算电磁学</h3><ul><li><a href="../cem/01-overview-maxwell-formulations.html">第1章 总纲：七本书的知识地图与 Maxwell 方程的数学表述</a></li><li><a href="../cem/02-three-equations-wellposedness.html">第2章 三类典型方程与定解问题：波动、热传导、调和</a></li><li><a href="../cem/03-separation-special-functions.html">第3章 分离变量与特殊函数：从本征值问题到 Bessel 与 Legendre</a></li><li><a href="../cem/04-green-function-mom.html">第4章 Green 函数与矩量法：从点源响应到积分方程离散</a></li><li><a href="../cem/05-variational-fem.html">第5章 变分原理与有限元：从弱形式到棱边元</a></li><li><a href="../cem/06-fdtd.html">第6章 有限差分与 FDTD：Yee 网格、稳定性与数值色散</a></li><li><a href="../cem/07-method-comparison-hybrid.html">第7章 三大方法对比与混合法：MoM、FEM、FDTD 何时用谁</a></li><li><a href="../cem/08-mt-diffusion-forward.html">第8章 落到大地电磁：扩散方程、交错网格正演与反演接口</a></li></ul><h3>概率与贝叶斯</h3><ul><li><a href="../bayes/gpml-ch2-regression.html">高斯过程回归（GPML 第 2 章全内容）</a></li><li><a href="../bayes/mt-bayesian-inversion.html">电磁贝叶斯反演及基础原理</a></li></ul><h3>大地电磁</h3><ul><li><a href="../mt/efdo-transdimensional-bayesian.html">扩展傅里叶 DeepONet 与二维跨维贝叶斯大地电磁反演</a></li><li><a href="../mt/ni-rb.html">论文中 NI-RB 的数学物理原理</a></li><li><a href="../mt/ssdr-3d-inversion.html">解空间降维（SSDR）三维大地电磁反演：数学原理与手算</a></li></ul><h3>地质解释判据手册</h3><ul><li><a href="../geo/00-overview.html">大地电磁电性异常与地质成因判据手册：总览</a></li><li><a href="../geo/01-framework.html">判据手册第1章：框架、分类树与编号体系</a></li><li><a href="../geo/02-anomaly-conduction.html">判据手册第2章：电性异常与导电机制</a></li><li><a href="../geo/03-rock-mineral-assemblages.html">判据手册第3章：岩石、矿物与岩性组合</a></li><li><a class="active" href="../geo/04-genetic-models.html">判据手册第4章：地质成因理论模型</a></li><li><a href="../geo/05-mineral-systems.html">判据手册第5章：成矿体系</a></li><li><a href="../geo/06-borehole-logging.html">判据手册第6章：钻孔、岩心与测井判据</a></li><li><a href="../geo/07-multi-source-discrimination.html">判据手册第7章：多源综合鉴别</a></li><li><a href="../geo/08-cross-index-cases.html">判据手册第8章：交叉索引与案例查询</a></li><li><a href="../geo/09-references.html">判据手册第9章：14篇论文完整文献信息</a></li></ul></nav><main><h1>判据手册第4章：地质成因理论模型</h1><svg style="display:none"><defs></defs></svg><blockquote>
+<p>本阶段建立 L5 地质作用与 L6 成因模型层。模型档案必须说明物质来源、能量来源、迁移机制、形成过程、典型产物、电性响应、适用条件、争议和可证伪预测。<br>矿床类型在第五阶段单独建档；本阶段的斑岩模型是岩浆—热液成因模型，不与成矿体系编号混用。</p>
+</blockquote>
+<hr>
+<h1>1. 模型档案统一字段</h1>
+<p>每个 GM 条目包含：编号、名称、层级、理论基础、物质来源、能量来源、迁移机制、形成/沉淀机制、时空演化、构造背景、典型岩石矿物、连接的 RM/LA 条目、预期 EA 异常、CM 导电机制、其他地球物理响应、地球化学/同位素响应、必要条件、强支持证据、反对/排除证据、适用条件、争议、预测意义。</p>
+<p>配套 CSV：</p>
+<ul>
+<li><code>stage4_genetic_models.csv</code></li>
+<li><code>stage4_model_discrimination.csv</code></li>
+</ul>
+<hr>
+<h1>2. 岩浆作用模型 GM-MAG</h1>
+<h2>GM-MAG-001 地幔部分熔融</h2>
+<ul>
+<li>过程：地幔橄榄岩在减压、升温或挥发分加入下部分熔融，形成玄武质熔体。</li>
+<li>产物：玄武岩、辉长岩、超基性岩及地幔残留体。</li>
+<li>电性：现今熔体连通时低阻；古熔融抽取后残留地幔可高阻。</li>
+<li>机制：CM-06、CM-07、CM-08。</li>
+<li>鉴别：玄武质成分、同位素、地震低速、热流和年轻岩浆活动。</li>
+<li>玉龙关系：区域深部背景模型，不直接解释 0–2 km 低阻。</li>
+</ul>
+<h2>GM-MAG-002 地壳部分熔融</h2>
+<ul>
+<li>过程：地壳增厚、岩浆底侵或放射性生热使中下地壳岩石熔融。</li>
+<li>产物：花岗质熔体、混合岩、残留麻粒岩。</li>
+<li>电性：含水熔体连通时形成深部高导层；冷却固结后转为中高阻。</li>
+<li>鉴别：花岗岩地球化学、锆石继承年龄、地震速度和热流。</li>
+<li>争议：高导层也可由盐水、石墨或硫化物造成。</li>
+</ul>
+<h2>GM-MAG-003 岩浆分离结晶</h2>
+<ul>
+<li>过程：矿物结晶分离改变残余熔体成分、挥发分和金属含量。</li>
+<li>产物：成分分带侵入体、堆晶岩、晚期富挥发分熔体。</li>
+<li>电性：本身不直接产生固定异常；通过矿物组合、磁铁矿和硫化物分布间接控制。</li>
+<li>玉龙关系：解释侵入体多期次、钾化核和金属富集的物质准备。</li>
+</ul>
+<h2>GM-MAG-004 岩浆混合与同化混染</h2>
+<ul>
+<li>过程：不同成分岩浆混合，或岩浆同化围岩。</li>
+<li>产物：包体、成分突变带、混染蚀变和同位素梯度。</li>
+<li>电性：可形成团块状高低阻并存和不规则接触带。</li>
+<li>鉴别：包体、矿物不平衡结构、Sr-Nd-Pb-Hf-O 同位素。</li>
+</ul>
+<h2>GM-MAG-005 岩浆侵位与浅成斑岩形成</h2>
+<ul>
+<li>过程：岩浆沿断裂上升，在浅部形成岩株、岩枝和岩脉群，快速冷却形成斑状结构。</li>
+<li>产物：斑岩体、角岩、热液角砾岩和接触蚀变。</li>
+<li>电性：完整侵入体中高阻；顶部裂隙和蚀变带低阻；接触带梯度显著。</li>
+<li>连接：EA-08、EA-13、EA-15；RM-IGN-POR-001、RM-MET-HOR-001。</li>
+<li>鉴别：侵入接触、冷凝边、岩枝穿切、年代学和接触变质。</li>
+</ul>
+<h2>GM-MAG-006 岩浆底侵</h2>
+<ul>
+<li>过程：玄武质岩浆在地壳底部或莫霍面附近侵入并固结。</li>
+<li>产物：下地壳镁铁质层、麻粒岩和地壳增厚。</li>
+<li>电性：冷却后可高阻；含硫化物或石墨时局部低阻。</li>
+<li>鉴别：地震速度、重力、岩石包体和同位素。</li>
+</ul>
+<h2>GM-MAG-007 岩浆分异与流体出溶</h2>
+<ul>
+<li>过程：结晶使残余熔体水、氯、硫和金属富集，达到饱和后出溶岩浆热液流体。</li>
+<li>产物：石英网脉、钾化蚀变、硫化物矿化和流体包裹体组合。</li>
+<li>电性：出溶本身是古过程；现今电性来自蚀变矿物、硫化物连通性和裂隙水。</li>
+<li>连接：CM-01、CM-05、CM-10；LA-POR-001。</li>
+<li>鉴别：流体包裹体盐度/温度、H-O-S 同位素、脉体序列和蚀变分带。</li>
+</ul>
+<h2>GM-MAG-008 岩浆—热液演化与斑岩成矿模型</h2>
+<ul>
+<li>完整链条：深部岩浆房供浆 → 浅成斑岩侵位 → 流体出溶 → 高温钾化与 Cu-Mo 沉淀 → 冷却和流体混合 → 绢英岩化/泥化叠加 → 青磐岩化外带 → 抬升剥蚀 → 氧化与次生富集。</li>
+<li>物质来源：岩浆提供热、流体、硫和金属的主要候选来源；围岩和大气降水参与晚期演化。</li>
+<li>迁移机制：裂隙网络、角砾化、压力循环和流体沸腾/混合。</li>
+<li>沉淀机制：冷却、减压、流体混合、水岩反应、硫逸度和氧化还原变化。</li>
+<li>预期电性：中高阻钾化核、低阻高 IP 绢英岩化壳、低阻黏土或高阻硅质帽、中阻青磐岩化外带。</li>
+<li>必要证据：侵入体、蚀变分带、脉体序列、硫化物组合和成矿年龄一致性。</li>
+<li>排除证据：低阻完全顺层碳质地层、无侵入接触、无热液蚀变分带、年龄不一致。</li>
+<li>玉龙预测：矿化优先位于高阻核边缘和核壳过渡带；低阻壳外扩方向指示热液系统范围，不直接指示铜品位中心。</li>
+</ul>
+<hr>
+<h1>3. 沉积作用模型 GM-SED</h1>
+<h2>GM-SED-001 沉积盆地充填与层序演化</h2>
+<ul>
+<li>产物：砂泥岩、碳酸盐岩和蒸发岩层序。</li>
+<li>电性：层状高低阻相间，横向连续性强。</li>
+<li>鉴别：沉积结构、层序界面、化石和钻孔层序。</li>
+<li>玉龙关系：围岩背景和层状低阻替代模型。</li>
+</ul>
+<h2>GM-SED-002 缺氧沉积与有机质富集</h2>
+<ul>
+<li>过程：还原水体保存有机质，形成碳质泥页岩。</li>
+<li>电性：碳质连通或石墨化后低阻、各向异性。</li>
+<li>机制：CM-02、CM-05、CM-12。</li>
+<li>鉴别：TOC、碳质纹层、硫化物微粒和顺层几何。</li>
+</ul>
+<h2>GM-SED-003 成岩压实与胶结</h2>
+<ul>
+<li>过程：埋藏压实降低孔隙度，石英/碳酸盐胶结封填孔隙。</li>
+<li>电性：电阻率随压实和胶结增强而升高；含水层保持低阻。</li>
+<li>机制：CM-03、CM-13。</li>
+<li>鉴别：孔隙度、胶结物、声波和密度测井。</li>
+</ul>
+<h2>GM-SED-004 盆地卤水运移</h2>
+<ul>
+<li>过程：高盐地层水沿含水层和断裂迁移，与围岩反应。</li>
+<li>电性：层状或带状低阻，盐度越高越导电。</li>
+<li>鉴别：地层水化学、流体包裹体、同位素和含水层连通性。</li>
+<li>替代关系：可与热液蚀变低阻混淆。</li>
+</ul>
+<h2>GM-SED-005 碳酸盐沉积与岩溶改造</h2>
+<ul>
+<li>产物：灰岩、白云岩、岩溶裂隙和溶洞充填。</li>
+<li>电性：致密碳酸盐高阻，含水岩溶带低阻。</li>
+<li>鉴别：岩溶结构、井径扩大、密度和声波异常。</li>
+</ul>
+<hr>
+<h1>4. 变质作用模型 GM-MET</h1>
+<h2>GM-MET-001 区域变质作用</h2>
+<ul>
+<li>产物：板岩、千枚岩、片岩、片麻岩和麻粒岩。</li>
+<li>电性：片理导致各向异性；石墨片岩低阻，片麻岩中高阻。</li>
+<li>鉴别：变质矿物组合、面理和温压轨迹。</li>
+</ul>
+<h2>GM-MET-002 接触变质作用</h2>
+<ul>
+<li>产物：角岩、大理岩和矽卡岩外带。</li>
+<li>电性：致密角岩高阻，矽卡岩硫化物/磁铁矿部低阻。</li>
+<li>玉龙关系：侵入接触带高阻环候选模型。</li>
+</ul>
+<h2>GM-MET-003 动力变质与剪切带演化</h2>
+<ul>
+<li>产物：糜棱岩、碎裂岩、断层泥和定向矿物。</li>
+<li>电性：陡倾低阻带和各向异性；胶结后可高阻。</li>
+<li>鉴别：剪切组构、运动学标志和断层岩序列。</li>
+</ul>
+<h2>GM-MET-004 变质脱水与流体释放</h2>
+<ul>
+<li>过程：含水矿物分解释放流体，沿裂隙和剪切带迁移。</li>
+<li>电性：深部流体连通时高导；流体逃逸并沉淀矿物后可转为高阻。</li>
+<li>鉴别：脱水反应矿物、流体包裹体和同位素。</li>
+</ul>
+<h2>GM-MET-005 碳质物质石墨化</h2>
+<ul>
+<li>过程：有机质在变质和剪切作用下转化为石墨薄膜。</li>
+<li>电性：少量连通石墨即可强低阻和各向异性。</li>
+<li>鉴别：石墨薄膜、拉曼光谱、碳同位素和剪切带关系。</li>
+<li>重要性：深部高导和层状低阻的主要替代模型。</li>
+</ul>
+<h2>GM-MET-006 混合岩化与深熔作用</h2>
+<ul>
+<li>产物：浅色体、暗色体和花岗质熔体脉。</li>
+<li>电性：熔融期低阻，固结后成分条带导致各向异性。</li>
+<li>鉴别：混合岩结构、锆石年龄和熔体脉穿切关系。</li>
+</ul>
+<hr>
+<h1>5. 构造作用模型 GM-TEC</h1>
+<h2>GM-TEC-001 板块俯冲与弧岩浆作用</h2>
+<ul>
+<li>过程：俯冲板片脱水交代地幔楔，产生弧岩浆。</li>
+<li>产物：火山弧、斑岩侵入体和相关矿床。</li>
+<li>电性：区域深部导体、弧下熔体/流体和浅部侵入蚀变系统。</li>
+<li>玉龙关系：区域背景候选，不由矿区 MT 单独证明。</li>
+</ul>
+<h2>GM-TEC-002 陆陆碰撞与地壳增厚</h2>
+<ul>
+<li>产物：褶皱冲断带、地壳熔融、走滑断裂和岩浆活动。</li>
+<li>电性：深部高导层、陡倾断裂导体和侵入体高阻团块并存。</li>
+<li>鉴别：区域构造、年代学、岩石地球化学和深部地球物理。</li>
+</ul>
+<h2>GM-TEC-003 岩石圈伸展与减薄</h2>
+<ul>
+<li>产物：正断层、盆地、玄武质岩浆和地热系统。</li>
+<li>电性：含水沉积盆地低阻、断裂导体和深部熔体高导。</li>
+<li>鉴别：伸展构造、盆地层序和岩浆年龄。</li>
+</ul>
+<h2>GM-TEC-004 岩石圈拆沉</h2>
+<ul>
+<li>过程：致密岩石圈根部脱落，软流圈上涌加热地壳。</li>
+<li>产物：岩浆活动、抬升、伸展和成矿事件。</li>
+<li>电性：深部高导和浅部侵入蚀变系统可能耦合。</li>
+<li>争议：需岩石学、年代学和深部结构共同验证，不能由高导层单独推出。</li>
+</ul>
+<h2>GM-TEC-005 断裂形成、再活动与控岩控矿</h2>
+<ul>
+<li>过程：断裂提供岩浆和流体通道，也可错断已有矿体。</li>
+<li>电性：陡倾低阻带、异常错断和梯度带。</li>
+<li>鉴别：断层岩、脉体充填、矿体错断和年代关系。</li>
+<li>判据：成矿期通道与现今含水/黏土充填状态必须分开。</li>
+</ul>
+<h2>GM-TEC-006 断裂阀与流体压力循环</h2>
+<ul>
+<li>过程：断裂封堵使流体压力升高，破裂后压力释放并沉淀矿物，循环形成脉体。</li>
+<li>电性：脉体和蚀变带形成带状低阻或高阻硅化带。</li>
+<li>鉴别：多期脉体、角砾、流体包裹体压力变化。</li>
+</ul>
+<hr>
+<h1>6. 流体与热液作用模型 GM-HYD</h1>
+<h2>GM-HYD-001 岩浆流体模型</h2>
+<ul>
+<li>来源：岩浆出溶水、氯、硫和金属。</li>
+<li>产物：钾化、石英网脉、硫化物和高温流体包裹体。</li>
+<li>电性：通过蚀变和硫化物连通性间接表现。</li>
+</ul>
+<h2>GM-HYD-002 变质流体模型</h2>
+<ul>
+<li>来源：变质脱水反应。</li>
+<li>产物：石英脉、剪切带蚀变和造山型矿化候选。</li>
+<li>电性：剪切带低阻和各向异性。</li>
+</ul>
+<h2>GM-HYD-003 盆地卤水模型</h2>
+<ul>
+<li>来源：高盐地层水。</li>
+<li>产物：碳酸盐交代、铅锌矿化和层状蚀变。</li>
+<li>电性：含水层和断裂低阻。</li>
+</ul>
+<h2>GM-HYD-004 大气降水循环模型</h2>
+<ul>
+<li>来源：地表水下渗并被岩浆或地热加热。</li>
+<li>产物：晚期绢英岩化、泥化、青磐岩化和地热蚀变。</li>
+<li>电性：浅部低阻盖层和断裂导体。</li>
+<li>鉴别：H-O 同位素、流体包裹体盐度和温度。</li>
+</ul>
+<h2>GM-HYD-005 深部流体上涌模型</h2>
+<ul>
+<li>来源：深部地壳或地幔挥发分。</li>
+<li>电性：柱状/陡倾导体与深部高导层连接。</li>
+<li>鉴别：He-Ar-C 同位素、深大断裂和年代学。</li>
+<li>争议：柱状低阻也可由浅部断裂黏土和地下水造成。</li>
+</ul>
+<h2>GM-HYD-006 流体混合模型</h2>
+<ul>
+<li>过程：岩浆流体与大气降水或地层水混合，温度、盐度和氧化还原状态改变。</li>
+<li>产物：硫化物沉淀和蚀变分带。</li>
+<li>鉴别：流体包裹体群、H-O-S 同位素和矿物序列。</li>
+</ul>
+<h2>GM-HYD-007 流体沸腾与相分离模型</h2>
+<ul>
+<li>过程：减压使流体分离为高盐液相和低盐气相。</li>
+<li>产物：石英脉、角砾、钾化和高级泥化空间分异。</li>
+<li>电性：高阻硅化部与低阻黏土/硫化物部并存。</li>
+<li>鉴别：共存富气与高盐流体包裹体。</li>
+</ul>
+<h2>GM-HYD-008 水岩反应与热液交代模型</h2>
+<ul>
+<li>过程：流体与长石、镁铁矿物和碳酸盐反应，形成蚀变矿物并改变 pH 与氧化还原状态。</li>
+<li>产物：钾化、绢英岩化、泥化、青磐岩化和矽卡岩。</li>
+<li>电性：由蚀变矿物和硫化物组合决定。</li>
+</ul>
+<h2>GM-HYD-009 流体驱动矿物沉淀模型</h2>
+<ul>
+<li>机制：冷却、减压、混合、沸腾、围岩反应和氧化还原变化。</li>
+<li>产物：硫化物、石英、碳酸盐和硫酸盐脉体。</li>
+<li>判据：沉淀位置常在梯度带和接触带，而非流体通道中心。</li>
+</ul>
+<hr>
+<h1>7. 表生作用模型 GM-SUP</h1>
+<h2>GM-SUP-001 风化与氧化模型</h2>
+<ul>
+<li>过程：硫化物和含铁矿物氧化，酸性水淋滤，铁氧化物和黏土残留。</li>
+<li>电性：干氧化层高阻、湿黏土层低阻、新鲜基岩高阻。</li>
+<li>鉴别：氧化矿物、含水率、原位样品和风化剖面。</li>
+</ul>
+<h2>GM-SUP-002 淋滤与次生富集模型</h2>
+<ul>
+<li>过程：铜从氧化带淋滤下渗，在还原界面以次生硫化物沉淀。</li>
+<li>电性：富集带低中阻、高 IP，氧化带电性多变。</li>
+<li>鉴别：辉铜矿交代结构、品位垂向峰和地下水位关系。</li>
+</ul>
+<h2>GM-SUP-003 地下水循环与现今含水裂隙模型</h2>
+<ul>
+<li>过程：现今降水入渗，沿裂隙和断裂循环。</li>
+<li>电性：浅部低阻、季节性变化和水位以下导体增强。</li>
+<li>鉴别：井温、水位、水化学和重复测量。</li>
+<li>重要性：可叠加并掩盖古热液蚀变电性。</li>
+</ul>
+<hr>
+<h1>8. 深部高导体模型 GM-DEEP</h1>
+<h2>GM-DEEP-001 含盐流体模型</h2>
+<ul>
+<li>机制：连通盐水孔隙/裂隙离子导电。</li>
+<li>支持：高热流、地震低速、流体包裹体和卤水证据。</li>
+<li>反对：极低孔隙度、干燥岩石和无流体来源。</li>
+</ul>
+<h2>GM-DEEP-002 部分熔融模型</h2>
+<ul>
+<li>机制：连通硅酸盐熔体离子导电。</li>
+<li>支持：高温、低速高衰减、年轻岩浆活动和熔体包裹体。</li>
+<li>反对：低温、高速低衰减和古老稳定地块。</li>
+</ul>
+<h2>GM-DEEP-003 石墨导电网络模型</h2>
+<ul>
+<li>机制：晶界石墨薄膜电子导电。</li>
+<li>支持：碳质地层、剪切带、各向异性和低温稳定背景。</li>
+<li>反对：无碳源且导体与年轻熔体空间一致。</li>
+</ul>
+<h2>GM-DEEP-004 硫化物导电网络模型</h2>
+<ul>
+<li>机制：硫化物晶界或脉体电子导电。</li>
+<li>支持：硫化物富集、IP、磁异常和矿化系统。</li>
+<li>反对：硫含量低且硫化物孤立。</li>
+</ul>
+<h2>GM-DEEP-005 高温含水矿物模型</h2>
+<ul>
+<li>机制：含氢缺陷、质子导电和高温热激活。</li>
+<li>支持：上地幔深度、高温和含水矿物证据。</li>
+<li>反对：浅部低温矿区异常。</li>
+</ul>
+<h2>GM-DEEP-006 变质脱水流体模型</h2>
+<ul>
+<li>机制：脱水释放的连通流体。</li>
+<li>支持：变质反应带、剪切带和流体包裹体。</li>
+<li>反对：流体已逃逸且无现今连通证据。</li>
+</ul>
+<h2>GM-DEEP-007 俯冲板片脱水模型</h2>
+<ul>
+<li>机制：板片含水矿物分解，流体进入地幔楔或地壳。</li>
+<li>支持：俯冲几何、地震活动、弧岩浆和同位素。</li>
+<li>反对：无俯冲结构或年龄不一致。</li>
+</ul>
+<h2>GM-DEEP-008 多相复合导电模型</h2>
+<ul>
+<li>机制：盐水、熔体、石墨、硫化物和黏土共同贡献电导。</li>
+<li>判据：定量解释必须分配各相电导贡献，不能把全部异常归因于单一相。</li>
+</ul>
+<hr>
+<h1>9. 关键模型鉴别表</h1>
+<table>
+<thead>
+<tr>
+<th>模型 A</th>
+<th>模型 B</th>
+<th>共同表现</th>
+<th>最小鉴别证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>斑岩绢英岩化壳</td>
+<td>碳质沉积层</td>
+<td>低阻、高 IP</td>
+<td>环壳/顺层几何、碳含量、绢云母黄铁矿、Cu-Mo 分带</td>
+</tr>
+<tr>
+<td>钾化侵入核</td>
+<td>硅化无矿核</td>
+<td>高阻团块</td>
+<td>钾长石黑云母、磁铁矿、Cu-Mo 品位、脉体序列</td>
+</tr>
+<tr>
+<td>古热液通道</td>
+<td>现今含水断裂</td>
+<td>柱状/陡倾低阻</td>
+<td>蚀变年代、脉体、井温、水化学、地下水位</td>
+</tr>
+<tr>
+<td>泥化盖层</td>
+<td>风化黏土层</td>
+<td>浅部低阻</td>
+<td>明矾石/叶蜡石、原岩结构、风化剖面、含水率</td>
+</tr>
+<tr>
+<td>次生富集带</td>
+<td>原生硫化物带</td>
+<td>低中阻高 IP</td>
+<td>辉铜矿交代、氧化带序列、品位垂向峰</td>
+</tr>
+<tr>
+<td>部分熔融</td>
+<td>含盐流体</td>
+<td>深部高导</td>
+<td>温度、地震速度/衰减、热流、岩石学</td>
+</tr>
+<tr>
+<td>石墨网络</td>
+<td>硫化物网络</td>
+<td>强低阻</td>
+<td>碳/硫含量、矿物显微结构、磁性、IP</td>
+</tr>
+<tr>
+<td>断裂流体通道</td>
+<td>黏土断层泥屏障</td>
+<td>陡倾低阻</td>
+<td>渗透性、涌水、断层泥矿物、井温</td>
+</tr>
+<tr>
+<td>侵入接触高阻环</td>
+<td>沉积碳酸盐高阻层</td>
+<td>高阻带</td>
+<td>角岩/矽卡岩、侵入接触、层序连续性</td>
+</tr>
+<tr>
+<td>高级泥化硅质帽</td>
+<td>干氧化淋滤帽</td>
+<td>浅部高阻</td>
+<td>明矾石叶蜡石、铁氧化物、残余硫化物、含水率</td>
+</tr>
+</tbody></table>
+<hr>
+<h1>10. 玉龙模型调用顺序</h1>
+<p>对玉龙 0–2 km 异常，模型调用顺序为：</p>
+<ol>
+<li>GM-SUP 风化氧化与现今地下水叠加；</li>
+<li>GM-SED 围岩层序与碳质层；</li>
+<li>GM-TEC 断裂控岩控矿；</li>
+<li>GM-MAG-005 斑岩侵位；</li>
+<li>GM-MAG-007 流体出溶；</li>
+<li>GM-MAG-008 岩浆—热液演化；</li>
+<li>GM-HYD 流体混合、沸腾和水岩反应；</li>
+<li>GM-SUP-002 次生富集；</li>
+<li>GM-DEEP 深部高导体只作区域背景，除非有现今高温证据。</li>
+</ol>
+<p>这样可避免一看到低阻柱就调用深部熔体模型，也避免把围岩和风化叠加误写成成矿蚀变。</p>
+<hr>
+<h1>11. 第四阶段验收与下一步</h1>
+<p>本阶段已建立 8 类模型家族、关键模型档案和 10 组易混淆模型鉴别判据，并连接 EA、CM、RM 和 LA 编号。</p>
+<p>第五阶段将建立成矿体系数据库：斑岩、矽卡岩、浅成低温、造山型、岩浆硫化物、VMS、SEDEX、MVT、IOCG、脉型、钨锡、伟晶岩、沉积型、变质改造和表生富集体系分别建档。</p>
+</main></div></body></html>

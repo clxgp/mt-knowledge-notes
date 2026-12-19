@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>判据手册第9章：14篇论文完整文献信息 · 知识笔记</title><style>
+:root{--ink:#1c2733;--muted:#5b6b7a;--accent:#0e6e6e;--bg:#f4f6f8;--card:#fff;--line:#dde4ea}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+.layout{display:flex;max-width:1180px;margin:0 auto;gap:28px;padding:28px 20px}
+nav{width:250px;flex:none;position:sticky;top:28px;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+nav .home{font-size:20px;font-weight:700;color:var(--accent);text-decoration:none}
+nav h3{font-size:13px;color:var(--muted);letter-spacing:.12em;margin:20px 0 6px}
+nav ul{list-style:none;margin:0;padding:0}nav li{margin:4px 0}
+nav li a{color:var(--ink);text-decoration:none;font-size:15px}
+nav li a:hover{color:var(--accent)}nav li a.active{color:var(--accent);font-weight:700}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 42px}
+h1{font-size:27px;line-height:1.4;margin:0 0 18px}h2{font-size:20px;margin:30px 0 10px;color:#123}
+blockquote{border-left:4px solid var(--accent);background:#eef6f6;margin:16px 0;padding:10px 18px;border-radius:0 10px 10px 0}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 14px}
+.math-display{overflow-x:auto;text-align:center;margin:16px 0;padding:4px 0}
+mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
+.math-display mjx-container[jax="SVG"]{display:block}
+code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0f1c26;color:#e6eef4;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+main img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:10px}
+a{color:var(--accent)}
+.index-list{list-style:none;padding:0}.index-list li{margin:10px 0;font-size:17px}
+.cat{color:var(--muted);font-size:13px;margin-left:8px}
+@media(max-width:820px){.layout{flex-direction:column;padding:14px}nav{width:auto;position:static}main{padding:22px 18px}}
+</style></head>
+<body><div class="layout"><nav><a class="home" href="../index.html">知识笔记</a><h3>数学基础</h3><ul><li><a href="../math/conjugate-gradient.html">共轭梯度法：从二次泛函到预条件改进</a></li><li><a href="../math/lu-decomposition.html">LU 分解：从三角方程组到 Crout 公式、选主元与 LDLᵀ</a></li></ul><h3>数学物理方程与计算电磁学</h3><ul><li><a href="../cem/01-overview-maxwell-formulations.html">第1章 总纲：七本书的知识地图与 Maxwell 方程的数学表述</a></li><li><a href="../cem/02-three-equations-wellposedness.html">第2章 三类典型方程与定解问题：波动、热传导、调和</a></li><li><a href="../cem/03-separation-special-functions.html">第3章 分离变量与特殊函数：从本征值问题到 Bessel 与 Legendre</a></li><li><a href="../cem/04-green-function-mom.html">第4章 Green 函数与矩量法：从点源响应到积分方程离散</a></li><li><a href="../cem/05-variational-fem.html">第5章 变分原理与有限元：从弱形式到棱边元</a></li><li><a href="../cem/06-fdtd.html">第6章 有限差分与 FDTD：Yee 网格、稳定性与数值色散</a></li><li><a href="../cem/07-method-comparison-hybrid.html">第7章 三大方法对比与混合法：MoM、FEM、FDTD 何时用谁</a></li><li><a href="../cem/08-mt-diffusion-forward.html">第8章 落到大地电磁：扩散方程、交错网格正演与反演接口</a></li></ul><h3>概率与贝叶斯</h3><ul><li><a href="../bayes/gpml-ch2-regression.html">高斯过程回归（GPML 第 2 章全内容）</a></li><li><a href="../bayes/mt-bayesian-inversion.html">电磁贝叶斯反演及基础原理</a></li></ul><h3>大地电磁</h3><ul><li><a href="../mt/efdo-transdimensional-bayesian.html">扩展傅里叶 DeepONet 与二维跨维贝叶斯大地电磁反演</a></li><li><a href="../mt/ni-rb.html">论文中 NI-RB 的数学物理原理</a></li><li><a href="../mt/ssdr-3d-inversion.html">解空间降维（SSDR）三维大地电磁反演：数学原理与手算</a></li></ul><h3>地质解释判据手册</h3><ul><li><a href="../geo/00-overview.html">大地电磁电性异常与地质成因判据手册：总览</a></li><li><a href="../geo/01-framework.html">判据手册第1章：框架、分类树与编号体系</a></li><li><a href="../geo/02-anomaly-conduction.html">判据手册第2章：电性异常与导电机制</a></li><li><a href="../geo/03-rock-mineral-assemblages.html">判据手册第3章：岩石、矿物与岩性组合</a></li><li><a href="../geo/04-genetic-models.html">判据手册第4章：地质成因理论模型</a></li><li><a href="../geo/05-mineral-systems.html">判据手册第5章：成矿体系</a></li><li><a href="../geo/06-borehole-logging.html">判据手册第6章：钻孔、岩心与测井判据</a></li><li><a href="../geo/07-multi-source-discrimination.html">判据手册第7章：多源综合鉴别</a></li><li><a href="../geo/08-cross-index-cases.html">判据手册第8章：交叉索引与案例查询</a></li><li><a class="active" href="../geo/09-references.html">判据手册第9章：14篇论文完整文献信息</a></li></ul></nav><main><h1>判据手册第9章：14篇论文完整文献信息</h1><svg style="display:none"><defs></defs></svg><blockquote>
+<p>核验日期：2026-12-19。14 篇均来自用户提供的 T1/T2 期刊清单：T1 共 9 篇，T2 共 5 篇。年份采用期刊卷期年份；Aizawa 等 2021 年在线发表、2022 年编入卷期，Share 等 2022 年在线发表、2023 年编入卷期。</p>
+</blockquote>
+<h2>电阻率异常解释</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>完整引文</th>
+<th>期刊级别</th>
+<th>手册用途</th>
+<th>关联编号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RF-001</td>
+<td>Li, S.; Unsworth, M. J.; Booker, J. R.; Wei, W.; Tan, H.; Jones, A. G. (2003). Partial melt or aqueous fluid in the mid-crust of Southern Tibet? Constraints from INDEPTH magnetotelluric data. <em>Geophysical Journal International</em>, 153(2), 289-304. <a href="https://doi.org/10.1046/j.1365-246X.2003.01850.x">https://doi.org/10.1046/j.1365-246X.2003.01850.x</a></td>
+<td>T1</td>
+<td>低阻不等于熔体；电导等效；流体/熔体多解性</td>
+<td>EA-16;CM-04;CM-06;GM-DEEP-001;GM-DEEP-002</td>
+</tr>
+<tr>
+<td>RF-002</td>
+<td>Kaya, T.; Kasaya, T.; Tank, S. B.; Ogawa, Y.; Tunçer, M. K.; Oshiman, N.; Honkura, Y.; Matsushima, M. (2013). Electrical characterization of the North Anatolian Fault Zone underneath the Marmara Sea, Turkey by ocean bottom magnetotellurics. <em>Geophysical Journal International</em>, 193(2), 664-677. <a href="https://doi.org/10.1093/gji/ggt025">https://doi.org/10.1093/gji/ggt025</a></td>
+<td>T1</td>
+<td>导体边界、断裂分支、高阻闭锁段；HS界限估算流体/熔体比例</td>
+<td>EA-08;EA-14;CM-10;QM-03</td>
+</tr>
+<tr>
+<td>RF-003</td>
+<td>Aizawa, K.; Utsugi, M.; Kitamura, K.; Koyama, T.; Uyeshima, M.; Matsushima, N.; Takakura, S.; Inagaki, H.; Saito, H.; Fujimitsu, Y. (2022). Magmatic fluid pathways in the upper crust: insights from dense magnetotelluric observations around the Kuju Volcanoes, Japan. <em>Geophysical Journal International</em>, 228(2), 755-772. <a href="https://doi.org/10.1093/gji/ggab368">https://doi.org/10.1093/gji/ggab368</a></td>
+<td>T1</td>
+<td>近直立导体、浅部黏土层、导体边缘流体通道</td>
+<td>EA-13;CM-05;GM-HYD-005</td>
+</tr>
+<tr>
+<td>RF-004</td>
+<td>Share, P.-E.; Peacock, J. R.; Constable, S.; Vernon, F. L.; Wang, S. (2023). Structural properties of the Southern San Andreas fault zone in northern Coachella Valley from magnetotelluric imaging. <em>Geophysical Journal International</em>, 232(1), 694-704. <a href="https://doi.org/10.1093/gji/ggac356">https://doi.org/10.1093/gji/ggac356</a></td>
+<td>T1</td>
+<td>断裂导体、孔隙度与盐水估算、替代几何模型</td>
+<td>EA-14;CM-03;CM-04;UC</td>
+</tr>
+<tr>
+<td>RF-005</td>
+<td>Pommier, A.; Tarits, P.; Hautot, S.; Pichavant, M.; Scaillet, B.; Gaillard, F. (2010). A new petrological and geophysical investigation of the present-day plumbing system of Mount Vesuvius. <em>Geochemistry, Geophysics, Geosystems</em>, 11(7), Q07013. <a href="https://doi.org/10.1029/2010GC003059">https://doi.org/10.1029/2010GC003059</a></td>
+<td>T2</td>
+<td>浅部强导体可为盐水；冷却富晶体岩浆可相对高阻</td>
+<td>EA-01;CM-04;CM-06;CM-13</td>
+</tr>
+<tr>
+<td>RF-006</td>
+<td>Cordell, D.; Naif, S.; Troch, J.; Huber, C. (2022). Constraining magma reservoir conditions by integrating thermodynamic petrological models and bulk resistivity from magnetotellurics. <em>Geochemistry, Geophysics, Geosystems</em>, 23(9), e2022GC010455. <a href="https://doi.org/10.1029/2022GC010455">https://doi.org/10.1029/2022GC010455</a></td>
+<td>T2</td>
+<td>熔体比例-温度-含水量热力学耦合；强导体需额外导电相</td>
+<td>CM-06;CM-10;GM-MAG-008</td>
+</tr>
+<tr>
+<td>RF-007</td>
+<td>Mendoza, J. A.; Dahlin, T. (2008). Resistivity imaging in steep and weathered terrains. <em>Near Surface Geophysics</em>, 6(2), 105-112. <a href="https://doi.org/10.3997/1873-0604.2007036">https://doi.org/10.3997/1873-0604.2007036</a></td>
+<td>T2</td>
+<td>风化剖面分层、含水黏土低阻、硅化高阻、地形效应</td>
+<td>EA-19;CM-05;GM-SUP-001</td>
+</tr>
+</tbody></table>
+<h2>测井与地层解释</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>完整引文</th>
+<th>期刊级别</th>
+<th>手册用途</th>
+<th>关联编号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RF-008</td>
+<td>Rossi, M.; Olsson, P.-I.; Johanson, S.; Fiandaca, G.; Bergdahl, D. P.; Dahlin, T. (2017). Mapping geological structures in bedrock via large-scale direct current resistivity and time-domain induced polarization tomography. <em>Near Surface Geophysics</em>, 15(6), 657-667. <a href="https://doi.org/10.3997/1873-0604.2017058">https://doi.org/10.3997/1873-0604.2017058</a></td>
+<td>T2</td>
+<td>电阻率+IP组合、钻孔验证、破碎带与新鲜岩石区分</td>
+<td>EV-IP-001;BH;LF</td>
+</tr>
+<tr>
+<td>RF-009</td>
+<td>Morrow, C.; Lockner, D. A.; Hickman, S. (2015). Low resistivity and permeability in actively deforming shear zones on the San Andreas Fault at SAFOD. <em>Journal of Geophysical Research: Solid Earth</em>, 120(12), 8240-8258. <a href="https://doi.org/10.1002/2015JB012214">https://doi.org/10.1002/2015JB012214</a></td>
+<td>T1</td>
+<td>黏土断层泥低阻低渗透；岩心-测井尺度对应</td>
+<td>CM-05;GM-TEC-005;LG</td>
+</tr>
+<tr>
+<td>RF-010</td>
+<td>Regnet, J. B.; Robion, P.; David, C.; Fortin, J.; Brigaud, B.; Yven, B. (2015). Acoustic and reservoir properties of microporous carbonate rocks: Implication of micrite particle size and morphology. <em>Journal of Geophysical Research: Solid Earth</em>, 120(2), 790-811. <a href="https://doi.org/10.1002/2014JB011313">https://doi.org/10.1002/2014JB011313</a></td>
+<td>T1</td>
+<td>岩心微结构-实验室物性-测井-层序解释链</td>
+<td>BH;LG;RM</td>
+</tr>
+<tr>
+<td>RF-011</td>
+<td>Wei, W.; Hu, X.; Cai, H.; Cai, J.; Glover, P. W. J.; Lorinczi, P.; Han, Q. (2025). A fractal interpretation of Archie-like equation for partially saturated porous media. <em>Journal of Geophysical Research: Solid Earth</em>, 130(6), e2024JB030619. <a href="https://doi.org/10.1029/2024JB030619">https://doi.org/10.1029/2024JB030619</a></td>
+<td>T1</td>
+<td>Archie指数物理含义、孔隙结构与饱和度</td>
+<td>QM-01;CM-03</td>
+</tr>
+<tr>
+<td>RF-012</td>
+<td>Segesman, F. F. (1980). Well-logging method. <em>Geophysics</em>, 45(11), 1667-1684. <a href="https://doi.org/10.1190/1.1441057">https://doi.org/10.1190/1.1441057</a></td>
+<td>T1</td>
+<td>测井组合、能谱伽马K/U/Th、岩性与孔隙度综合解释</td>
+<td>LG;LF</td>
+</tr>
+<tr>
+<td>RF-013</td>
+<td>Jahani, N.; Ambia Garrido, J.; Alyaev, S.; Fossum, K.; Suter, E.; Torres-Verdín, C. (2022). Ensemble-based well-log interpretation and uncertainty quantification for well geosteering. <em>Geophysics</em>, 87(3), IM57-IM66. <a href="https://doi.org/10.1190/geo2021-0151.1">https://doi.org/10.1190/geo2021-0151.1</a></td>
+<td>T1</td>
+<td>层界与物性不确定性量化</td>
+<td>BH;LG;UC</td>
+</tr>
+<tr>
+<td>RF-014</td>
+<td>de Araújo, M. C.; Silva, A. M.; Barbosa, P. F.; Boniatti, J. H.; Früchting, A.; Bouças do Lago, S.; Betancourt, R. H. S. (2022). Petrophysics applied in mineralizations, hydrothermal alterations and lithology mapping: A case study from the Zn–Pb (Cu–Ag) epithermal deposit of Santa Maria, Brazil. <em>Geophysical Prospecting</em>, 70(4), 765-789. <a href="https://doi.org/10.1111/1365-2478.13180">https://doi.org/10.1111/1365-2478.13180</a></td>
+<td>T2</td>
+<td>本地岩心物性库、蚀变矿物定量、IP识别浸染硫化物</td>
+<td>CM-01;CM-10;EV-IP-001;RM</td>
+</tr>
+</tbody></table>
+<h2>使用说明</h2>
+<ul>
+<li>本表可直接用于 GitHub 学习网站的参考文献页。</li>
+<li><code>references_verified_14.csv</code> 为结构化数据表，<code>references_verified_14.bib</code> 为 BibTeX 文件。</li>
+<li>文献中的电阻率、孔隙度等数值是原研究区结果，只能作判据类比，不能写成玉龙实测值。</li>
+<li>玉龙本地判据仍须用岩心、测井和样品物性标定。</li>
+</ul>
+</main></div></body></html>

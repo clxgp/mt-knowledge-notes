@@ -1,0 +1,677 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>判据手册第2章：电性异常与导电机制 · 知识笔记</title><style>
+:root{--ink:#1c2733;--muted:#5b6b7a;--accent:#0e6e6e;--bg:#f4f6f8;--card:#fff;--line:#dde4ea}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+.layout{display:flex;max-width:1180px;margin:0 auto;gap:28px;padding:28px 20px}
+nav{width:250px;flex:none;position:sticky;top:28px;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+nav .home{font-size:20px;font-weight:700;color:var(--accent);text-decoration:none}
+nav h3{font-size:13px;color:var(--muted);letter-spacing:.12em;margin:20px 0 6px}
+nav ul{list-style:none;margin:0;padding:0}nav li{margin:4px 0}
+nav li a{color:var(--ink);text-decoration:none;font-size:15px}
+nav li a:hover{color:var(--accent)}nav li a.active{color:var(--accent);font-weight:700}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 42px}
+h1{font-size:27px;line-height:1.4;margin:0 0 18px}h2{font-size:20px;margin:30px 0 10px;color:#123}
+blockquote{border-left:4px solid var(--accent);background:#eef6f6;margin:16px 0;padding:10px 18px;border-radius:0 10px 10px 0}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 14px}
+.math-display{overflow-x:auto;text-align:center;margin:16px 0;padding:4px 0}
+mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
+.math-display mjx-container[jax="SVG"]{display:block}
+code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0f1c26;color:#e6eef4;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+main img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:10px}
+a{color:var(--accent)}
+.index-list{list-style:none;padding:0}.index-list li{margin:10px 0;font-size:17px}
+.cat{color:var(--muted);font-size:13px;margin-left:8px}
+@media(max-width:820px){.layout{flex-direction:column;padding:14px}nav{width:auto;position:static}main{padding:22px 18px}}
+</style></head>
+<body><div class="layout"><nav><a class="home" href="../index.html">知识笔记</a><h3>数学基础</h3><ul><li><a href="../math/conjugate-gradient.html">共轭梯度法：从二次泛函到预条件改进</a></li><li><a href="../math/lu-decomposition.html">LU 分解：从三角方程组到 Crout 公式、选主元与 LDLᵀ</a></li></ul><h3>数学物理方程与计算电磁学</h3><ul><li><a href="../cem/01-overview-maxwell-formulations.html">第1章 总纲：七本书的知识地图与 Maxwell 方程的数学表述</a></li><li><a href="../cem/02-three-equations-wellposedness.html">第2章 三类典型方程与定解问题：波动、热传导、调和</a></li><li><a href="../cem/03-separation-special-functions.html">第3章 分离变量与特殊函数：从本征值问题到 Bessel 与 Legendre</a></li><li><a href="../cem/04-green-function-mom.html">第4章 Green 函数与矩量法：从点源响应到积分方程离散</a></li><li><a href="../cem/05-variational-fem.html">第5章 变分原理与有限元：从弱形式到棱边元</a></li><li><a href="../cem/06-fdtd.html">第6章 有限差分与 FDTD：Yee 网格、稳定性与数值色散</a></li><li><a href="../cem/07-method-comparison-hybrid.html">第7章 三大方法对比与混合法：MoM、FEM、FDTD 何时用谁</a></li><li><a href="../cem/08-mt-diffusion-forward.html">第8章 落到大地电磁：扩散方程、交错网格正演与反演接口</a></li></ul><h3>概率与贝叶斯</h3><ul><li><a href="../bayes/gpml-ch2-regression.html">高斯过程回归（GPML 第 2 章全内容）</a></li><li><a href="../bayes/mt-bayesian-inversion.html">电磁贝叶斯反演及基础原理</a></li></ul><h3>大地电磁</h3><ul><li><a href="../mt/efdo-transdimensional-bayesian.html">扩展傅里叶 DeepONet 与二维跨维贝叶斯大地电磁反演</a></li><li><a href="../mt/ni-rb.html">论文中 NI-RB 的数学物理原理</a></li><li><a href="../mt/ssdr-3d-inversion.html">解空间降维（SSDR）三维大地电磁反演：数学原理与手算</a></li></ul><h3>地质解释判据手册</h3><ul><li><a href="../geo/00-overview.html">大地电磁电性异常与地质成因判据手册：总览</a></li><li><a href="../geo/01-framework.html">判据手册第1章：框架、分类树与编号体系</a></li><li><a class="active" href="../geo/02-anomaly-conduction.html">判据手册第2章：电性异常与导电机制</a></li><li><a href="../geo/03-rock-mineral-assemblages.html">判据手册第3章：岩石、矿物与岩性组合</a></li><li><a href="../geo/04-genetic-models.html">判据手册第4章：地质成因理论模型</a></li><li><a href="../geo/05-mineral-systems.html">判据手册第5章：成矿体系</a></li><li><a href="../geo/06-borehole-logging.html">判据手册第6章：钻孔、岩心与测井判据</a></li><li><a href="../geo/07-multi-source-discrimination.html">判据手册第7章：多源综合鉴别</a></li><li><a href="../geo/08-cross-index-cases.html">判据手册第8章：交叉索引与案例查询</a></li><li><a href="../geo/09-references.html">判据手册第9章：14篇论文完整文献信息</a></li></ul></nav><main><h1>判据手册第2章：电性异常与导电机制</h1><svg style="display:none"><defs></defs></svg><blockquote>
+<p>承接第一阶段框架。本阶段只建立 L2 电性异常与 L3 导电机制两层，并建立二者多对多关系；不直接把异常命名为矿体、断裂或岩浆。<br>优先应用：西藏玉龙斑岩铜矿、ModEM、0–2 km。所有数值示例均为方法演示，不是玉龙实测值。</p>
+</blockquote>
+<hr>
+<h1>1. 本阶段数据库结构</h1>
+<table>
+<thead>
+<tr>
+<th>数据表</th>
+<th>主键</th>
+<th>内容</th>
+<th>与其他表关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>anomaly_types</td>
+<td>EA 编号</td>
+<td>异常等级、形态、空间关系与可靠性要求</td>
+<td>多对多连接 mechanisms</td>
+</tr>
+<tr>
+<td>conduction_mechanisms</td>
+<td>CM 编号</td>
+<td>微观过程、控制因素、公式与适用条件</td>
+<td>多对多连接 anomaly_types、后续岩矿体表</td>
+</tr>
+<tr>
+<td>anomaly_mechanism_relations</td>
+<td>REL-EA-CM 编号</td>
+<td>某异常可由何种机制造成、鉴别证据与误判</td>
+<td>连接 EA 与 CM</td>
+</tr>
+<tr>
+<td>quantitative_models</td>
+<td>QM 编号</td>
+<td>Archie、Waxman–Smits、HS 界限、渗流、Arrhenius 等</td>
+<td>被 CM 条目引用</td>
+</tr>
+<tr>
+<td>worked_examples</td>
+<td>EX 编号</td>
+<td>可手算复核的数值例子</td>
+<td>支撑 QM 与 CM</td>
+</tr>
+</tbody></table>
+<p>配套 CSV：</p>
+<ul>
+<li><code>stage2_anomaly_types.csv</code></li>
+<li><code>stage2_conduction_mechanisms.csv</code></li>
+<li><code>stage2_anomaly_mechanism_relations.csv</code></li>
+</ul>
+<hr>
+<h1>2. 电阻率分级规范</h1>
+<h2>2.1 不使用普适固定阈值</h2>
+<p>同一电阻率在不同背景中含义不同：100 Ω·m 在 10 Ω·m 沉积盆地中是相对高阻，在 3000 Ω·m 结晶岩区中是明显低阻。因此每个异常必须同时记录：</p>
+<ol>
+<li>绝对电阻率 (\rho)；</li>
+<li>背景电阻率 (\rho_b)，取同深度、同岩性域或异常外围的中位数；</li>
+<li>对比度 (C=\log_{10}(\rho/\rho_b))；</li>
+<li>埋深、厚度、横向尺度与纵向电导 (S=h/\rho)；</li>
+<li>灵敏度与模型分辨率；</li>
+<li>与地层、断裂、侵入接触带和蚀变带的空间关系。</li>
+</ol>
+<p>建议相对分级仅用于同一研究区内部比较：</p>
+<table>
+<thead>
+<tr>
+<th>相对等级</th>
+<th align="right">对比度 C</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>极低阻</td>
+<td align="right">C ≤ -1.5</td>
+<td>比背景低约 32 倍以上</td>
+</tr>
+<tr>
+<td>低阻</td>
+<td align="right">-1.5 &lt; C ≤ -0.7</td>
+<td>比背景低约 5–32 倍</td>
+</tr>
+<tr>
+<td>中低阻</td>
+<td align="right">-0.7 &lt; C ≤ -0.3</td>
+<td>比背景低约 2–5 倍</td>
+</tr>
+<tr>
+<td>中阻/背景</td>
+<td align="right">-0.3 &lt; C &lt; 0.3</td>
+<td>与背景差异小于约 2 倍</td>
+</tr>
+<tr>
+<td>中高阻</td>
+<td align="right">0.3 ≤ C &lt; 0.7</td>
+<td>比背景高约 2–5 倍</td>
+</tr>
+<tr>
+<td>高阻</td>
+<td align="right">0.7 ≤ C &lt; 1.5</td>
+<td>比背景高约 5–32 倍</td>
+</tr>
+<tr>
+<td>极高阻</td>
+<td align="right">C ≥ 1.5</td>
+<td>比背景高约 32 倍以上</td>
+</tr>
+</tbody></table>
+<p>绝对值仍须报告。例如玉龙浅部若背景为 1000 Ω·m，30 Ω·m 异常的 (C=\log_{10}(0.03)=-1.52)，属极低阻；若背景为 100 Ω·m，同一 30 Ω·m 只是中低阻。</p>
+<h2>2.2 电导等效</h2>
+<p>MT 对薄导电层首先敏感于纵向电导：</p>
+<p>[
+S=\int \frac{dz}{\rho(z)}\approx\sum_i\frac{h_i}{\rho_i}.
+]</p>
+<p>例：50 m、5 Ω·m，100 m、10 Ω·m，1000 m、100 Ω·m 三者电导均为 10 S。仅凭 MT 难以同时唯一确定厚度和电阻率，钻孔厚度是打破等效性的关键。</p>
+<hr>
+<h1>3. 电性异常条目 EA</h1>
+<h2>EA-01 极低阻异常</h2>
+<ul>
+<li>定义：相对背景极显著降低，通常要求高导电相连通或盐水/黏土/石墨/硫化物网络发育。</li>
+<li>候选机制：CM-01 硫化物电子导电、CM-02 石墨导电、CM-04 裂隙盐水、CM-05 黏土表面导电、CM-06 熔体、CM-11 复合导电。</li>
+<li>玉龙优先排查：绢英岩化+连通黄铁矿、泥化带、碳质围岩、含水断裂、次生富集；现今熔体需额外高温证据。</li>
+<li>鉴别：IP、磁化率、岩心硫化物连通性、黏土矿物、碳含量、井温、地下水盐度。</li>
+<li>误判：把极低阻直接写成铜矿体。黄铁矿壳或碳质层可比铜矿化更导电。</li>
+</ul>
+<h2>EA-02 低阻异常</h2>
+<ul>
+<li>定义：相对背景明显降低，成因谱最宽。</li>
+<li>候选机制：孔隙/裂隙流体、黏土、硫化物、石墨、蚀变、风化含水层。</li>
+<li>玉龙优先排查：蚀变壳、断裂破碎带、泥质/碳质围岩、氧化带湿黏土。</li>
+<li>鉴别：几何形态与地层/侵入体关系、IP、伽马能谱、钻孔岩性。</li>
+<li>误判：只凭低阻划分蚀变带边界；ModEM 平滑会把渐变边界扩宽。</li>
+</ul>
+<h2>EA-03 中低阻异常</h2>
+<ul>
+<li>定义：弱至中等导电增强，可能只是背景岩性变化。</li>
+<li>候选机制：孔隙度增加、弱蚀变、含水裂隙、少量黏土或硫化物。</li>
+<li>玉龙优先排查：青磐岩化外带、弱绢英岩化、围岩层位变化。</li>
+<li>鉴别：与未蚀变围岩物性库比较；检查异常是否超过反演不确定性。</li>
+<li>误判：把正则化造成的弱异常解释为独立地质体。</li>
+</ul>
+<h2>EA-04 中阻异常</h2>
+<ul>
+<li>定义：接近区域背景，可能由多种机制抵消形成。</li>
+<li>候选机制：完整岩石与少量流体/蚀变混合；高阻矿物与低阻黏土并存。</li>
+<li>玉龙优先排查：钾化核外围、青磐岩化带、侵入体与围岩混合单元。</li>
+<li>鉴别：不能因“不异常”而排除矿化；浸染状黄铜矿可不形成低阻。</li>
+<li>误判：把中阻等同于无蚀变、无矿化。</li>
+</ul>
+<h2>EA-05 中高阻异常</h2>
+<ul>
+<li>定义：相对背景导电性减弱。</li>
+<li>候选机制：低孔隙完整岩石、硅化、干燥风化层、碳酸盐、角岩、固结侵入体。</li>
+<li>玉龙优先排查：钾化侵入核、硅化带、致密围岩、干氧化帽。</li>
+<li>鉴别：密度、声波、磁化率、岩心裂隙与含水状态。</li>
+<li>误判：把中高阻直接写成新鲜岩浆岩；硅化和干燥氧化带也可高阻。</li>
+</ul>
+<h2>EA-06 高阻异常</h2>
+<ul>
+<li>定义：显著低导电体。</li>
+<li>候选机制：完整结晶岩、石英脉/硅化、干燥多孔岩石、致密碳酸盐、冰或气饱和孔隙。</li>
+<li>玉龙优先排查：硅化核、完整斑岩体、角岩、石英脉群、干淋滤帽。</li>
+<li>鉴别：IP 低、密度/波速、岩心石英含量、裂隙含水性。</li>
+<li>误判：高阻中心不必然是矿化中心；矿化常位于高低阻过渡带。</li>
+</ul>
+<h2>EA-07 极高阻异常</h2>
+<ul>
+<li>定义：极端低导电，须先排查反演伪影和数据权重。</li>
+<li>候选机制：极完整干燥岩石、厚硅化体、极低孔隙碳酸盐；也可能是先验模型或灵敏度不足残留。</li>
+<li>玉龙优先排查：先做异常删除/替换和不同先验模型试验，再作地质解释。</li>
+<li>鉴别：灵敏度掩膜、合成恢复、钻孔物性。</li>
+<li>误判：在低灵敏度深部把极高阻当作真实岩体边界。</li>
+</ul>
+<h2>EA-08 高低阻接触带</h2>
+<ul>
+<li>定义：高阻体与低阻体相邻的界面带。</li>
+<li>地质意义：侵入接触、蚀变前锋、断裂、岩性界线、氧化还原界面。</li>
+<li>玉龙优先排查：钾化核—绢英岩化壳界面、侵入体—围岩接触、次生富集顶底界。</li>
+<li>鉴别：品位峰值位置、蚀变矿物突变、接触变质、钻孔穿切关系。</li>
+<li>误判：把 ModEM 平滑梯度中心当作真实接触面精确位置。</li>
+</ul>
+<h2>EA-09 电阻率梯度带</h2>
+<ul>
+<li>定义：电阻率空间变化率显著增大的带。</li>
+<li>判据：报告 (\nabla\log_{10}\rho) 的方向、幅度和宽度，并与网格尺度比较。</li>
+<li>玉龙意义：流体汇聚前锋、蚀变分带边界、断裂带边缘。</li>
+<li>误判：梯度宽度受正则化控制，不能直接等于蚀变带真实宽度。</li>
+</ul>
+<h2>EA-10 电性突变带</h2>
+<ul>
+<li>定义：短距离内电阻率跨越多个数量级或相对等级。</li>
+<li>候选机制：断裂错断、侵入接触、岩性突变、氧化还原界面、静态位移伪影。</li>
+<li>鉴别：地表地质界线、钻孔接触、重磁梯度、数据畸变检查。</li>
+<li>误判：未校正静态位移时把测点下方浅部不均匀体解释为深部突变。</li>
+</ul>
+<h2>EA-11 层状低阻体</h2>
+<ul>
+<li>定义：横向延伸显著大于厚度的低阻层。</li>
+<li>候选机制：泥页岩、碳质层、含水层、层状蚀变、风化层、深部流体/熔体层。</li>
+<li>玉龙优先排查：沉积围岩层位、层间破碎带、浅部风化含水层。</li>
+<li>鉴别：是否顺层、厚度与电导等效、钻孔层序。</li>
+<li>误判：把顺层碳质低阻解释为环绕侵入体的蚀变壳。</li>
+</ul>
+<h2>EA-12 透镜状低阻体</h2>
+<ul>
+<li>定义：有限横向和垂向规模的低阻透镜。</li>
+<li>候选机制：蚀变囊、矿化透镜、含水破碎带、岩溶/裂隙储集体、侵入体顶部蚀变。</li>
+<li>玉龙优先排查：斑岩顶部蚀变/矿化中心、断裂交汇部位。</li>
+<li>鉴别：三维闭合形态、IP、化探、钻孔品位。</li>
+<li>误判：二维剖面中的透镜可能只是三维通道的截面。</li>
+</ul>
+<h2>EA-13 柱状低阻体</h2>
+<ul>
+<li>定义：垂向延伸显著、横截面相对有限的低阻柱。</li>
+<li>候选机制：古热液通道、断裂带、岩浆通道遗迹、垂向蚀变柱、含水裂隙系统。</li>
+<li>玉龙优先排查：侵入通道与热液上涌通道的化石记录。</li>
+<li>鉴别：与侵入体根部连接关系、蚀变垂向分带、年代学、井温。</li>
+<li>误判：柱状低阻不等于现今熔体柱；内部可为黏土、硫化物和地下水。</li>
+</ul>
+<h2>EA-14 陡倾带状低阻体</h2>
+<ul>
+<li>定义：陡倾、走向延伸的带状导体。</li>
+<li>候选机制：断裂、剪切带、岩脉蚀变带、层间滑动带、矿化构造带。</li>
+<li>玉龙优先排查：控岩控矿断裂及其蚀变充填。</li>
+<li>鉴别：走向与地表断裂一致性、断层泥/角砾、IP 与磁异常错断。</li>
+<li>误判：低阻断裂可为黏土隔水带，不必然是现今流体通道。</li>
+</ul>
+<h2>EA-15 团块状高阻体</h2>
+<ul>
+<li>定义：三维相对闭合的高阻团块。</li>
+<li>候选机制：侵入体、硅化核、角岩、致密碳酸盐、干燥氧化体。</li>
+<li>玉龙优先排查：钾化斑岩核与硅化中心。</li>
+<li>鉴别：磁化率、密度、岩心矿物、接触蚀变晕。</li>
+<li>误判：团块形态可能由测点覆盖和正则化共同塑造，须做合成恢复。</li>
+</ul>
+<h2>EA-16 深部大规模高导层</h2>
+<ul>
+<li>定义：区域尺度、深部横向延展的高导层。</li>
+<li>候选机制：盐水流体、部分熔融、石墨网络、硫化物网络、高温含水矿物、变质脱水。</li>
+<li>鉴别：温度、地震速度/衰减、热流、岩石学与年代学。</li>
+<li>玉龙应用：0–2 km 解释的深部背景，不应把区域高导层直接等同于浅部矿化流体源。</li>
+</ul>
+<h2>EA-17 高阻背景中的局部低阻</h2>
+<ul>
+<li>定义：完整高阻岩体内部的局部导体。</li>
+<li>候选机制：裂隙带、蚀变脉、硫化物网脉、含水断裂、局部泥化。</li>
+<li>玉龙优先排查：钾化核内部绢英岩化叠加和矿化网脉。</li>
+<li>鉴别：IP、岩心网脉连通性、品位与裂隙密度。</li>
+</ul>
+<h2>EA-18 低阻背景中的局部高阻</h2>
+<ul>
+<li>定义：导电围岩/蚀变壳中的相对高阻岛。</li>
+<li>候选机制：硅化团块、完整侵入岩枝、干燥氧化块、碳酸盐透镜。</li>
+<li>玉龙优先排查：蚀变壳内硅化中心或未蚀变岩块。</li>
+<li>鉴别：石英含量、密度、声波、钻孔接触关系。</li>
+</ul>
+<h2>EA-19 多层高低阻相间结构</h2>
+<ul>
+<li>定义：垂向或横向交替出现高、低阻层。</li>
+<li>候选机制：沉积层序、火山岩层序、蚀变分带、风化剖面、多期侵入/热液叠加。</li>
+<li>玉龙优先排查：围岩层序与蚀变分带叠加、氧化带—次生富集—原生矿垂向序列。</li>
+<li>鉴别：钻孔层序、接触关系、矿物组合变化。</li>
+</ul>
+<h2>EA-20 各向异性电性结构</h2>
+<ul>
+<li>定义：电阻率随方向变化，表现为方向性导体或主轴旋转。</li>
+<li>候选机制：定向裂隙、片理、石墨/硫化物定向网络、层状介质、应力裂隙。</li>
+<li>鉴别：相位张量、阻抗主轴、钻孔成像裂隙产状、岩心定向物性。</li>
+<li>误判：各向同性 ModEM 可能把各向异性映射为虚假的横向异常。</li>
+</ul>
+<hr>
+<h1>4. 导电机制条目 CM</h1>
+<h2>CM-01 金属与硫化物电子导电</h2>
+<ul>
+<li>微观过程：电子或空穴在金属/半金属矿物中迁移；宏观电导取决于矿物种类、体积分数和连通网络。</li>
+<li>关键控制：黄铁矿、黄铜矿、磁黄铁矿、方铅矿等种类；浸染、网脉、块状赋存状态；颗粒接触与裂隙充填。</li>
+<li>宏观表现：连通网脉或块状硫化物强低阻、高 IP；孤立浸染硫化物可只高 IP 而电阻率不低。</li>
+<li>玉龙判据：铜品位高不保证低阻；黄铁矿丰富的绢英岩化壳可比钾化铜矿核更导电。</li>
+<li>鉴别证据：岩心连通性、硫含量、IP、磁化率、矿物定量。</li>
+<li>模型：渗流模型、有效介质模型；不得用硫化物总含量线性换算电阻率。</li>
+</ul>
+<h2>CM-02 石墨与碳质物质导电</h2>
+<ul>
+<li>微观过程：石墨片层电子导电，沿片理或晶界形成薄膜网络时极高效。</li>
+<li>关键控制：碳含量、石墨化程度、薄膜连续性、定向排列。</li>
+<li>宏观表现：少量连通石墨即可造成强低阻和各向异性，IP 可中等至高。</li>
+<li>玉龙判据：碳质沉积围岩是低阻壳解释的头号替代模型之一。</li>
+<li>鉴别证据：总有机碳、岩心碳质薄层、拉曼石墨化程度、层状几何。</li>
+</ul>
+<h2>CM-03 孔隙流体离子导电</h2>
+<ul>
+<li>微观过程：孔隙水中离子迁移。</li>
+<li>关键控制：孔隙度、含水饱和度、水盐度、温度、孔隙连通与曲折度。</li>
+<li>模型：Archie 定律。</li>
+<li>玉龙判据：完整斑岩孔隙度低，单纯孔隙水通常难以解释极低阻；需裂隙、黏土或电子导电相叠加。</li>
+</ul>
+<h2>CM-04 裂隙流体导电</h2>
+<ul>
+<li>微观过程：连通裂隙中的水或盐水形成定向导电通道。</li>
+<li>关键控制：裂隙密度、开度、连通性、充填矿物、水盐度与现今地下水位。</li>
+<li>宏观表现：陡倾带状低阻、各向异性；电阻率与渗透率可相关但不等价。</li>
+<li>玉龙判据：古热液裂隙若被石英/碳酸盐封填可高阻；若被黏土充填可低阻低渗透。</li>
+</ul>
+<h2>CM-05 黏土矿物表面导电</h2>
+<ul>
+<li>微观过程：黏土表面负电荷吸附阳离子形成双电层，表面离子迁移提供额外导电通道。</li>
+<li>关键控制：蒙脱石、伊利石、高岭石种类，阳离子交换容量，比表面积，含水状态和水盐度。</li>
+<li>模型：Waxman–Smits、表面电导模型。</li>
+<li>玉龙判据：泥化带、绢英岩化带和风化黏土层均可低阻；干黏土与湿黏土差异显著。</li>
+<li>鉴别证据：XRD 黏土矿物、CEC、含水率、伽马能谱、岩心物性。</li>
+</ul>
+<h2>CM-06 熔体导电</h2>
+<ul>
+<li>微观过程：硅酸盐熔体中离子迁移，电导率受温度、含水量、成分和晶体含量控制。</li>
+<li>关键控制：熔体比例、连通性、温度、水含量、碱金属含量、晶体框架。</li>
+<li>玉龙判据：浅部古斑岩系统已固结，熔体机制只保留为深部/区域模型或被高温证据支持时启用。</li>
+<li>鉴别证据：现今高温、地震低速高衰减、年轻火山活动、热流与年代学。</li>
+</ul>
+<h2>CM-07 高温热激活导电</h2>
+<ul>
+<li>微观过程：载流子跃迁概率随温度升高而增加。</li>
+<li>模型：Arrhenius 关系 (\sigma=\sigma_0\exp(-E_a/kT))。</li>
+<li>适用：深部地壳、地幔和高温围岩；玉龙 0–2 km 通常不是主机制。</li>
+</ul>
+<h2>CM-08 含氢缺陷与质子导电</h2>
+<ul>
+<li>微观过程：名义无水矿物晶格中的氢缺陷迁移。</li>
+<li>适用：上地幔和深部地壳高导解释。</li>
+<li>玉龙判据：浅部矿区异常优先排查流体、黏土和硫化物，不以质子导电作为首选。</li>
+</ul>
+<h2>CM-09 小极化子导电</h2>
+<ul>
+<li>微观过程：电子局域在晶格畸变中并热激活跳跃，常见于含铁矿物和高温氧化物/硅酸盐。</li>
+<li>适用：高温岩石和部分磁铁矿/赤铁矿体系。</li>
+<li>鉴别：温度依赖、矿物成分与氧化状态。</li>
+</ul>
+<h2>CM-10 多相复合导电</h2>
+<ul>
+<li>定义：电子导电、流体离子导电和表面导电并联/串联共同作用。</li>
+<li>玉龙典型组合：绢云母表面导电 + 黄铁矿网脉电子导电 + 裂隙水离子导电。</li>
+<li>判据：不得把复合低阻的全部电导归因于单一矿物含量。</li>
+</ul>
+<h2>CM-11 渗流与连通网络</h2>
+<ul>
+<li>定义：导电相体积分数或连通性跨过阈值后，宏观电导率非线性跃升。</li>
+<li>关键控制：颗粒形态、晶界薄膜、网脉密度、定向排列和接触电阻。</li>
+<li>玉龙判据：解释硫化物低阻时必须报告赋存状态，而不只报告品位或硫含量。</li>
+</ul>
+<h2>CM-12 电性各向异性</h2>
+<ul>
+<li>定义：导电通道定向排列导致电阻率张量方向差异。</li>
+<li>来源：裂隙、片理、层理、石墨膜、硫化物网脉定向。</li>
+<li>判据：异常主轴应与构造/裂隙产状比较；各向同性反演结果需标注此局限。</li>
+</ul>
+<h2>CM-13 高阻形成机制</h2>
+<ul>
+<li>类型：低孔隙、低含水、矿物本身绝缘、裂隙封填、干燥氧化、硅化、致密碳酸盐。</li>
+<li>玉龙判据：高阻是“缺少连通导电相”的证据，不是某种岩性的直接证据。</li>
+</ul>
+<hr>
+<h1>5. 定量模型 QM 与手算例子</h1>
+<h2>QM-01 Archie 定律</h2>
+<p>[
+\rho=a\rho_w\phi^{-m}S_w^{-n}
+]</p>
+<ul>
+<li>(\rho)：岩石电阻率；(\rho_w)：地层水电阻率；(\phi)：孔隙度；(S_w)：含水饱和度；(a)：曲折度系数；(m)：胶结/孔隙结构指数；(n)：饱和度指数。</li>
+<li>适用：无显著黏土表面导电和电子导电相的孔隙介质。</li>
+<li>例：取 (a=1)、(\rho_w=1\ \Omega\cdot m)、(S_w=1)。当 (m=2) 时，孔隙度 1%、3%、5%、10% 对应电阻率约 10000、1111、400、100 Ω·m；当裂隙连通使 (m=1.3) 时，对应约 398、95、49、20 Ω·m。</li>
+<li>结论：同样孔隙度下，裂隙连通性可使电阻率相差一个数量级以上；不能由电阻率唯一反推孔隙度。</li>
+</ul>
+<h2>QM-02 Waxman–Smits 表面导电模型</h2>
+<p>一种常用形式：</p>
+<p>[
+\sigma=\frac{S_w^n}{F}\left(\sigma_w+\frac{\sigma_s}{S_w}\right),
+\qquad F=a\phi^{-m}
+]</p>
+<ul>
+<li>(\sigma)：岩石电导率；(\sigma_w)：水电导率；(\sigma_s)：黏土表面电导贡献；(F)：地层因子。</li>
+<li>适用：含黏土沉积岩、泥化蚀变岩和风化层。</li>
+<li>判据：水盐度低时表面导电相对重要；盐水很导电时，黏土项可能被掩盖。</li>
+<li>玉龙应用：泥化带低阻定量解释需 XRD、CEC 和含水率标定，不能直接套沉积岩参数。</li>
+</ul>
+<h2>QM-03 Hashin–Shtrikman 界限</h2>
+<p>两相介质中，HS 上界近似导电相连通情形，HS 下界近似导电相孤立情形。设基质电阻率 1000 Ω·m、导电相电阻率 1 Ω·m：</p>
+<table>
+<thead>
+<tr>
+<th align="right">导电相体积分数</th>
+<th align="right">连通情形等效电阻率约</th>
+<th align="right">孤立情形等效电阻率约</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1%</td>
+<td align="right">130 Ω·m</td>
+<td align="right">971 Ω·m</td>
+</tr>
+<tr>
+<td align="right">3%</td>
+<td align="right">47 Ω·m</td>
+<td align="right">915 Ω·m</td>
+</tr>
+<tr>
+<td align="right">5%</td>
+<td align="right">29 Ω·m</td>
+<td align="right">864 Ω·m</td>
+</tr>
+<tr>
+<td align="right">10%</td>
+<td align="right">14 Ω·m</td>
+<td align="right">751 Ω·m</td>
+</tr>
+<tr>
+<td align="right">20%</td>
+<td align="right">7 Ω·m</td>
+<td align="right">572 Ω·m</td>
+</tr>
+</tbody></table>
+<p>结论：5% 导电相连通时可把 1000 Ω·m 基质降至约 29 Ω·m，孤立时仍约 864 Ω·m。**连通性比含量更决定 MT 异常。**这正是浸染状铜矿可不低阻、网脉黄铁矿可强低阻的物理原因。</p>
+<h2>QM-04 渗流模型</h2>
+<p>常用标度形式：</p>
+<p>[
+\sigma\propto(\phi_c-\phi_{c0})^t,\qquad \phi_c&gt;\phi_{c0}
+]</p>
+<ul>
+<li>(\phi_c)：导电相体积分数；(\phi_{c0})：渗流阈值；(t)：临界指数。</li>
+<li>阈值不是普适常数，取决于颗粒形态、薄膜分布和定向排列。</li>
+<li>玉龙应用：岩心描述必须区分浸染、细脉、网脉、块状和晶界薄膜。</li>
+</ul>
+<h2>QM-05 Arrhenius 关系</h2>
+<p>[
+\sigma=\sigma_0\exp\left(-\frac{E_a}{kT}\right)
+]</p>
+<p>例：活化能 1 eV 时，温度由 600 K 升至 900 K，电导率约增加 631 倍。深部高导可由温度显著放大；但玉龙浅部现今温度低，不能用高温机制解释浅部强低阻。</p>
+<h2>QM-06 测井升尺度电导合成</h2>
+<p>[
+S=\sum_i\frac{h_i}{\rho_i},\qquad
+\rho_{\mathrm{eq}}=\frac{\sum_i h_i}{S}
+]</p>
+<p>例：钻孔 100 m 区间中 80 m 为 1000 Ω·m、20 m 为 10 Ω·m，则 (S=80/1000+20/10=2.08) S，等效电阻率约 48 Ω·m。薄低阻层支配 ModEM 单元电性，厚高阻层在电导合成中贡献很小。</p>
+<hr>
+<h1>6. 异常—机制关系矩阵（玉龙优先版）</h1>
+<p>符号：● 优先候选；○ 可能；△ 需特殊证据；— 通常不优先。</p>
+<table>
+<thead>
+<tr>
+<th>异常</th>
+<th>硫化物</th>
+<th>石墨</th>
+<th>孔隙水</th>
+<th>裂隙水</th>
+<th>黏土</th>
+<th>熔体</th>
+<th>高阻机制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EA-01 极低阻</td>
+<td>●</td>
+<td>●</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>△</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EA-02 低阻</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>△</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EA-03 中低阻</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>—</td>
+<td>○</td>
+</tr>
+<tr>
+<td>EA-04 中阻</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td>—</td>
+<td>○</td>
+</tr>
+<tr>
+<td>EA-05 中高阻</td>
+<td>—</td>
+<td>—</td>
+<td>△</td>
+<td>△</td>
+<td>△</td>
+<td>—</td>
+<td>●</td>
+</tr>
+<tr>
+<td>EA-06 高阻</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>●</td>
+</tr>
+<tr>
+<td>EA-08 接触带</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>△</td>
+<td>●</td>
+</tr>
+<tr>
+<td>EA-11 层状低阻</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>○</td>
+<td>●</td>
+<td>△</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EA-12 透镜低阻</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>△</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EA-13 柱状低阻</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>△</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EA-14 陡倾低阻带</td>
+<td>●</td>
+<td>●</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EA-15 团块高阻</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>●</td>
+</tr>
+<tr>
+<td>EA-16 深部高导层</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>○</td>
+<td>△</td>
+<td>●</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EA-17 高阻内局部低阻</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>EA-19 高低相间</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>△</td>
+<td>●</td>
+</tr>
+<tr>
+<td>EA-20 各向异性</td>
+<td>●</td>
+<td>●</td>
+<td>○</td>
+<td>●</td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+</tr>
+</tbody></table>
+<hr>
+<h1>7. 玉龙斑岩系统机制排查顺序</h1>
+<p>对 0–2 km 内任一低阻异常，按以下顺序生成候选，不跳步：</p>
+<ol>
+<li><strong>反演真实性</strong>：灵敏度、静态位移、地形、正则化、测点覆盖；</li>
+<li><strong>几何关系</strong>：环壳状、层状、陡倾带状、柱状还是透镜状；</li>
+<li><strong>电子导电相</strong>：硫化物连通性、石墨/碳质层、磁铁矿；</li>
+<li><strong>表面导电相</strong>：泥化、绢英岩化、风化黏土及含水状态；</li>
+<li><strong>流体导电相</strong>：裂隙水、地下水位、盐度、现今渗透性；</li>
+<li><strong>高阻抵消项</strong>：硅化、钾化完整侵入体、干燥氧化帽；</li>
+<li><strong>熔体机制</strong>：只有现今高温和年轻岩浆活动证据成立时才启用；</li>
+<li><strong>成因升级</strong>：机制确定后，才进入蚀变分带、成矿系统和动力学解释。</li>
+</ol>
+<p>对高阻异常按以下顺序排查：反演伪影 → 硅化 → 完整侵入体/角岩/碳酸盐 → 干燥氧化带 → 裂隙封填 → 与低阻壳的接触关系和品位峰值位置。</p>
+<hr>
+<h1>8. 论文例证挂载</h1>
+<ul>
+<li>藏南高导层例证：EA-16、CM-06、CM-10，说明电导等效与熔体/流体多解。</li>
+<li>九重火山例证：EA-13、EA-11、CM-05，说明柱状导体内部可由黏土、裂隙和固结岩浆共同构成。</li>
+<li>San Andreas 例证：EA-14、CM-04、CM-05，说明断裂低阻与孔隙流体、黏土断层泥和渗透性的非等价关系。</li>
+<li>维苏威例证：EA-01、CM-04、CM-06、CM-13，说明浅层盐水可极低阻，冷却富晶体岩浆可相对高阻。</li>
+<li>风化地形例证：EA-19、CM-05、CM-13，说明干红土、湿黏土层和新鲜基岩的垂向电性序列。</li>
+<li>SAFOD 例证：CM-05，说明蒙脱石断层泥低阻低渗透。</li>
+<li>Santa Maria 例证：CM-01、CM-10，说明岩心物性库和 IP 对硫化物解释的约束。</li>
+<li>Archie 例证：QM-01，说明孔隙结构和饱和度指数的物理含义。</li>
+</ul>
+<hr>
+<h1>9. 第二阶段验收与下一步</h1>
+<p>本阶段已建立 20 类电性异常、13 类导电/高阻机制、6 个定量模型和异常—机制关系矩阵，并给出可手算例子。</p>
+<p>第三阶段将建立岩石、矿物及岩性组合数据库：每种岩矿体连接本阶段 CM 编号，记录矿物组成、形成条件、物性范围、测井响应和鉴别证据。玉龙优先条目为斑岩、钾化岩、绢英岩、泥化岩、青磐岩、硅化岩、氧化矿石、次生富集矿石及碳质围岩。</p>
+</main></div></body></html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>判据手册第8章：交叉索引与案例查询 · 知识笔记</title><style>
+:root{--ink:#1c2733;--muted:#5b6b7a;--accent:#0e6e6e;--bg:#f4f6f8;--card:#fff;--line:#dde4ea}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+.layout{display:flex;max-width:1180px;margin:0 auto;gap:28px;padding:28px 20px}
+nav{width:250px;flex:none;position:sticky;top:28px;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+nav .home{font-size:20px;font-weight:700;color:var(--accent);text-decoration:none}
+nav h3{font-size:13px;color:var(--muted);letter-spacing:.12em;margin:20px 0 6px}
+nav ul{list-style:none;margin:0;padding:0}nav li{margin:4px 0}
+nav li a{color:var(--ink);text-decoration:none;font-size:15px}
+nav li a:hover{color:var(--accent)}nav li a.active{color:var(--accent);font-weight:700}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 42px}
+h1{font-size:27px;line-height:1.4;margin:0 0 18px}h2{font-size:20px;margin:30px 0 10px;color:#123}
+blockquote{border-left:4px solid var(--accent);background:#eef6f6;margin:16px 0;padding:10px 18px;border-radius:0 10px 10px 0}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 14px}
+.math-display{overflow-x:auto;text-align:center;margin:16px 0;padding:4px 0}
+mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
+.math-display mjx-container[jax="SVG"]{display:block}
+code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0f1c26;color:#e6eef4;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+main img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:10px}
+a{color:var(--accent)}
+.index-list{list-style:none;padding:0}.index-list li{margin:10px 0;font-size:17px}
+.cat{color:var(--muted);font-size:13px;margin-left:8px}
+@media(max-width:820px){.layout{flex-direction:column;padding:14px}nav{width:auto;position:static}main{padding:22px 18px}}
+</style></head>
+<body><div class="layout"><nav><a class="home" href="../index.html">知识笔记</a><h3>数学基础</h3><ul><li><a href="../math/conjugate-gradient.html">共轭梯度法：从二次泛函到预条件改进</a></li><li><a href="../math/lu-decomposition.html">LU 分解：从三角方程组到 Crout 公式、选主元与 LDLᵀ</a></li></ul><h3>数学物理方程与计算电磁学</h3><ul><li><a href="../cem/01-overview-maxwell-formulations.html">第1章 总纲：七本书的知识地图与 Maxwell 方程的数学表述</a></li><li><a href="../cem/02-three-equations-wellposedness.html">第2章 三类典型方程与定解问题：波动、热传导、调和</a></li><li><a href="../cem/03-separation-special-functions.html">第3章 分离变量与特殊函数：从本征值问题到 Bessel 与 Legendre</a></li><li><a href="../cem/04-green-function-mom.html">第4章 Green 函数与矩量法：从点源响应到积分方程离散</a></li><li><a href="../cem/05-variational-fem.html">第5章 变分原理与有限元：从弱形式到棱边元</a></li><li><a href="../cem/06-fdtd.html">第6章 有限差分与 FDTD：Yee 网格、稳定性与数值色散</a></li><li><a href="../cem/07-method-comparison-hybrid.html">第7章 三大方法对比与混合法：MoM、FEM、FDTD 何时用谁</a></li><li><a href="../cem/08-mt-diffusion-forward.html">第8章 落到大地电磁：扩散方程、交错网格正演与反演接口</a></li></ul><h3>概率与贝叶斯</h3><ul><li><a href="../bayes/gpml-ch2-regression.html">高斯过程回归（GPML 第 2 章全内容）</a></li><li><a href="../bayes/mt-bayesian-inversion.html">电磁贝叶斯反演及基础原理</a></li></ul><h3>大地电磁</h3><ul><li><a href="../mt/efdo-transdimensional-bayesian.html">扩展傅里叶 DeepONet 与二维跨维贝叶斯大地电磁反演</a></li><li><a href="../mt/ni-rb.html">论文中 NI-RB 的数学物理原理</a></li><li><a href="../mt/ssdr-3d-inversion.html">解空间降维（SSDR）三维大地电磁反演：数学原理与手算</a></li></ul><h3>地质解释判据手册</h3><ul><li><a href="../geo/00-overview.html">大地电磁电性异常与地质成因判据手册：总览</a></li><li><a href="../geo/01-framework.html">判据手册第1章：框架、分类树与编号体系</a></li><li><a href="../geo/02-anomaly-conduction.html">判据手册第2章：电性异常与导电机制</a></li><li><a href="../geo/03-rock-mineral-assemblages.html">判据手册第3章：岩石、矿物与岩性组合</a></li><li><a href="../geo/04-genetic-models.html">判据手册第4章：地质成因理论模型</a></li><li><a href="../geo/05-mineral-systems.html">判据手册第5章：成矿体系</a></li><li><a href="../geo/06-borehole-logging.html">判据手册第6章：钻孔、岩心与测井判据</a></li><li><a href="../geo/07-multi-source-discrimination.html">判据手册第7章：多源综合鉴别</a></li><li><a class="active" href="../geo/08-cross-index-cases.html">判据手册第8章：交叉索引与案例查询</a></li><li><a href="../geo/09-references.html">判据手册第9章：14篇论文完整文献信息</a></li></ul></nav><main><h1>判据手册第8章：交叉索引与案例查询</h1><svg style="display:none"><defs></defs></svg><blockquote>
+<p>本阶段把前七阶段连接成可查询工具书。查询目标不是给出唯一答案，而是生成候选模型、鉴别证据、缺失资料和下一步验证工作。</p>
+</blockquote>
+<hr>
+<h1>1. 手册总入口</h1>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>文件主题</th>
+<th>核心编号</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一阶段</td>
+<td>框架、目录、分类树、字段与编号</td>
+<td>EA/CM/RM/LA/GM/MS/BH/LG/EV/RF/CS/UC</td>
+<td>总体结构</td>
+</tr>
+<tr>
+<td>第二阶段</td>
+<td>电性异常与导电机制</td>
+<td>EA、CM、QM</td>
+<td>由异常查机制</td>
+</tr>
+<tr>
+<td>第三阶段</td>
+<td>岩石、矿物与岩性组合</td>
+<td>RM、MN、LA</td>
+<td>由机制查物质组成</td>
+</tr>
+<tr>
+<td>第四阶段</td>
+<td>地质成因理论模型</td>
+<td>GM</td>
+<td>由物质查形成过程</td>
+</tr>
+<tr>
+<td>第五阶段</td>
+<td>成矿体系</td>
+<td>MS</td>
+<td>由成因查成矿系统</td>
+</tr>
+<tr>
+<td>第六阶段</td>
+<td>钻孔、岩心与测井</td>
+<td>BH、LG、LF</td>
+<td>用钻孔标定和验证</td>
+</tr>
+<tr>
+<td>第七阶段</td>
+<td>多源综合鉴别</td>
+<td>EV、A–G 证据等级</td>
+<td>模型排序与排除</td>
+</tr>
+<tr>
+<td>第八阶段</td>
+<td>交叉索引与案例查询</td>
+<td>CS、RF、UC、REL</td>
+<td>实际查询和案例填充</td>
+</tr>
+</tbody></table>
+<p>当前版本统计：7 个阶段 Markdown 文件、16 张 CSV 表；第二至第七阶段合计约 1939 行正文和 244 行 CSV 数据。第八阶段新增总索引、交叉索引表、案例模板和文献核验清单。</p>
+<hr>
+<h1>2. 编号总索引</h1>
+<table>
+<thead>
+<tr>
+<th>前缀</th>
+<th>实体</th>
+<th>查询入口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EA</td>
+<td>电性异常</td>
+<td>异常形态、相对等级、空间关系</td>
+</tr>
+<tr>
+<td>CM</td>
+<td>导电机制</td>
+<td>电子、流体、黏土、熔体、渗流、各向异性</td>
+</tr>
+<tr>
+<td>QM</td>
+<td>定量模型</td>
+<td>Archie、Waxman–Smits、HS 界限、渗流、Arrhenius、升尺度</td>
+</tr>
+<tr>
+<td>RM</td>
+<td>岩石/蚀变岩</td>
+<td>岩浆岩、沉积岩、变质岩、构造岩、蚀变岩、表生产物</td>
+</tr>
+<tr>
+<td>MN</td>
+<td>矿物</td>
+<td>硫化物、氧化物、石墨、硅酸盐、黏土、碳酸盐</td>
+</tr>
+<tr>
+<td>LA</td>
+<td>岩性组合</td>
+<td>蚀变分带、层序、断裂、风化、通道、矽卡岩</td>
+</tr>
+<tr>
+<td>GM</td>
+<td>成因模型</td>
+<td>岩浆、沉积、变质、构造、热液、表生、深部高导</td>
+</tr>
+<tr>
+<td>MS</td>
+<td>成矿体系</td>
+<td>斑岩、矽卡岩、浅成低温、造山型、VMS 等</td>
+</tr>
+<tr>
+<td>BH</td>
+<td>钻孔区间</td>
+<td>深度、岩心、测井、解释、预测</td>
+</tr>
+<tr>
+<td>LG</td>
+<td>测井曲线</td>
+<td>电阻率、IP、伽马、密度、声波、磁化率等</td>
+</tr>
+<tr>
+<td>LF</td>
+<td>测井岩相</td>
+<td>测井组合到候选地质单元</td>
+</tr>
+<tr>
+<td>EV</td>
+<td>多源证据</td>
+<td>MT、IP、重磁震、地化、同位素、年代学、钻孔</td>
+</tr>
+<tr>
+<td>RF</td>
+<td>文献</td>
+<td>作者、年份、题名、期刊、DOI、核验状态</td>
+</tr>
+<tr>
+<td>CS</td>
+<td>案例</td>
+<td>地区、异常、模型、验证、争议</td>
+</tr>
+<tr>
+<td>UC</td>
+<td>不确定性</td>
+<td>替代模型、缺失证据、失败修正</td>
+</tr>
+<tr>
+<td>REL</td>
+<td>关系</td>
+<td>实体间多对多连接及证据等级</td>
+</tr>
+</tbody></table>
+<hr>
+<h1>3. 四条标准查询路径</h1>
+<h2>3.1 由电性异常出发</h2>
+<pre><code class="language-text">EA 异常
+→ REL-EA-CM 候选导电机制
+→ RM/MN 候选岩矿体
+→ LA 岩性组合
+→ GM 成因模型
+→ MS 成矿体系
+→ EV 鉴别证据
+→ UC 替代模型与缺失资料
+→ BH 验证钻孔设计
+</code></pre>
+<p>输出：候选模型排序、每个模型的必要条件、强支持、反对证据、最小鉴别组合和下一步工作。</p>
+<h2>3.2 由钻孔岩性出发</h2>
+<pre><code class="language-text">BH 深度区间
+→ RM 岩性/蚀变
+→ MN 矿物组合
+→ CM 预期导电机制
+→ EA 预期电性异常
+→ 测井升尺度等效电阻率
+→ ModEM 单元对比
+→ GM/MS 模型修正
+</code></pre>
+<p>输出：钻孔对异常的标定结果、一致/不一致原因和模型修正建议。</p>
+<h2>3.3 由成矿体系出发</h2>
+<pre><code class="language-text">MS 成矿体系
+→ GM 成因链
+→ LA 蚀变分带
+→ RM/MN 标志矿物
+→ EA/EV 预期地球物理与地化响应
+→ 剥蚀程度判断
+→ 深部与外围预测
+</code></pre>
+<p>输出：预测图件要求、靶区排序依据和验证钻孔位置原则。</p>
+<h2>3.4 由易混淆问题出发</h2>
+<p>直接查询最小鉴别组合，例如：</p>
+<ul>
+<li>绢英岩化壳还是碳质层；</li>
+<li>钾化核还是硅化无矿核；</li>
+<li>古热液通道还是现今含水断裂；</li>
+<li>泥化盖层还是风化层；</li>
+<li>次生富集还是原生矿；</li>
+<li>熔体还是盐水/石墨；</li>
+<li>斑岩体系还是假核壳。</li>
+</ul>
+<p>输出只包含能区分模型的证据，不堆积非特异性证据。</p>
+<hr>
+<h1>4. 交叉索引关系表设计</h1>
+<p>每条 REL 关系记录：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>relation_id</td>
+<td>关系编号</td>
+</tr>
+<tr>
+<td>source_id / target_id</td>
+<td>起点与终点实体</td>
+</tr>
+<tr>
+<td>relation_type</td>
+<td>候选、支持、反对、排除、标定、验证、预测</td>
+</tr>
+<tr>
+<td>applicable_conditions</td>
+<td>适用条件</td>
+</tr>
+<tr>
+<td>evidence_level</td>
+<td>A–G 证据等级</td>
+</tr>
+<tr>
+<td>discriminating_evidence</td>
+<td>鉴别证据</td>
+</tr>
+<tr>
+<td>common_misinterpretation</td>
+<td>常见误判</td>
+</tr>
+<tr>
+<td>reference_ids</td>
+<td>文献编号</td>
+</tr>
+<tr>
+<td>case_ids</td>
+<td>案例编号</td>
+</tr>
+<tr>
+<td>version</td>
+<td>版本</td>
+</tr>
+</tbody></table>
+<p>关系不是固定真理。同一 EA—CM 关系在不同深度、温度、含水状态和地质背景下，优先级可以不同，必须记录适用条件。</p>
+<hr>
+<h1>5. 案例库结构</h1>
+<p>每个 CS 案例包含：</p>
+<ol>
+<li>地区、构造背景和研究深度；</li>
+<li>数据类型、测点/钻孔分布和数据质量；</li>
+<li>反演方法、网格、先验、正则化和 RMS；</li>
+<li>中性命名的电性异常清单；</li>
+<li>候选导电机制和地质模型；</li>
+<li>钻孔、测井、地化、矿物学和年代学证据；</li>
+<li>作者原始解释；</li>
+<li>手册复核解释；</li>
+<li>替代模型和争议；</li>
+<li>预测及后续验证结果；</li>
+<li>文献编号和 DOI 核验状态；</li>
+<li>可迁移判据与不可直接迁移参数。</li>
+</ol>
+<p>案例分三类：已验证案例、争议案例、待验证试点案例。玉龙属于待验证试点案例，直到本地 ModEM、钻孔和测井资料填入并完成留出验证。</p>
+<hr>
+<h1>6. 玉龙试点案例 CS-YL-001</h1>
+<h2>6.1 已知前提</h2>
+<ul>
+<li>研究区：西藏玉龙矿区；</li>
+<li>研究对象：斑岩铜矿成矿体系；</li>
+<li>解释深度：0–2 km；</li>
+<li>反演软件：ModEM；</li>
+<li>关注问题：浅层古岩浆侵位、矿化、蚀变、风化氧化、测井支撑和电阻率物理意义。</li>
+</ul>
+<h2>6.2 待填事实清单</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>待填内容</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MT 数据</td>
+<td>测点数、分布、周期范围、数据质量、远参考</td>
+<td>判断分辨率和可靠性</td>
+</tr>
+<tr>
+<td>ModEM 参数</td>
+<td>网格、扩边、先验、初始模型、误差下限、正则化、RMS</td>
+<td>判断异常真实性</td>
+</tr>
+<tr>
+<td>模型结果</td>
+<td>典型剖面、水平切片、异常清单、灵敏度掩膜</td>
+<td>中性命名 EA 异常</td>
+</tr>
+<tr>
+<td>地质资料</td>
+<td>地层、侵入体、断裂、蚀变和矿化分布</td>
+<td>建立 LA 组合</td>
+</tr>
+<tr>
+<td>钻孔资料</td>
+<td>孔位、轨迹、岩心编录、化验</td>
+<td>标定 RM/MS</td>
+</tr>
+<tr>
+<td>测井资料</td>
+<td>电阻率、IP、伽马、磁化率、密度、声波、井径</td>
+<td>建立 LF 岩相</td>
+</tr>
+<tr>
+<td>样品物性</td>
+<td>干/饱和电阻率、IP、磁化率、密度、矿物定量</td>
+<td>建立本地物性库</td>
+</tr>
+<tr>
+<td>地表样品</td>
+<td>原位/转石、氧化矿物、含水状态、位置</td>
+<td>解释浅部异常</td>
+</tr>
+<tr>
+<td>年代学</td>
+<td>侵入、蚀变、矿化年龄</td>
+<td>验证成因链</td>
+</tr>
+<tr>
+<td>地化同位素</td>
+<td>Cu-Mo 分带、S/H/O/Pb 同位素</td>
+<td>来源与分带验证</td>
+</tr>
+</tbody></table>
+<h2>6.3 填充顺序</h2>
+<ol>
+<li>先填事实，不写结论；</li>
+<li>中性命名异常，如 R1、C1、C2；</li>
+<li>为每个异常生成 CM 候选；</li>
+<li>用钻孔和测井标定 RM/LA；</li>
+<li>调用 GM-MAG-008 和 MS-POR-001；</li>
+<li>用 EV 证据矩阵排序并保留替代模型；</li>
+<li>做异常删除、合成恢复和留出验证；</li>
+<li>输出论文结果、讨论和预测。</li>
+</ol>
+<hr>
+<h1>7. 文献索引与核验规则</h1>
+<p>每篇 RF 文献记录作者、年份、题名、期刊、卷期页码、DOI、研究区、数据类型、关键判据、可迁移内容、不可迁移参数和核验状态。</p>
+<p>核验状态分为：</p>
+<ul>
+<li>已核验：题名、期刊和 DOI 均已核对；</li>
+<li>部分核验：题名和期刊已核对，DOI 待核；</li>
+<li>待核验：仅有检索线索；</li>
+<li>争议：不同来源信息不一致。</li>
+</ul>
+<p>未核验文献只能作为检索线索，不能支撑定量判据。前面 14 篇论文例证进入正式 RF 表前，须逐条补齐作者、年份、题名、期刊和 DOI。</p>
+<hr>
+<h1>8. 不确定性与替代模型 UC</h1>
+<p>每个 UC 条目记录：解释对象、首选模型、替代模型、共同证据、差异证据、分辨率限制、正则化影响、尺度效应、缺失资料、验证方法和失败修正。</p>
+<p>玉龙优先 UC 条目：</p>
+<ul>
+<li>UC-YL-001：绢英岩化低阻壳与碳质层；</li>
+<li>UC-YL-002：钾化高阻核与硅化无矿核；</li>
+<li>UC-YL-003：古热液通道与现今含水断裂；</li>
+<li>UC-YL-004：泥化盖层与风化黏土层；</li>
+<li>UC-YL-005：次生富集与原生矿化；</li>
+<li>UC-YL-006：高级泥化硅质帽与干氧化帽；</li>
+<li>UC-YL-007：深部高导背景与浅部成矿流体源。</li>
+</ul>
+<hr>
+<h1>9. 手册使用示例</h1>
+<p>问题：玉龙 ModEM 模型出现高阻核和低阻壳，是否证明斑岩矿化中心？</p>
+<p>查询过程：</p>
+<ol>
+<li>EA-15 团块状高阻 + EA-02 低阻 + EA-08 接触带；</li>
+<li>CM-13 高阻机制 + CM-10 复合导电；</li>
+<li>RM-ALT-POT-001 钾化岩 + RM-ALT-PHY-001 绢英岩化岩；</li>
+<li>LA-POR-001 斑岩蚀变分带；</li>
+<li>GM-MAG-008 岩浆—热液演化；</li>
+<li>MS-POR-001 斑岩体系；</li>
+<li>EV 证据矩阵检查侵入接触、蚀变分带、Cu-Mo 和年龄；</li>
+<li>UC-YL-001/002 检查碳质层和硅化假核壳。</li>
+</ol>
+<p>结论格式：高阻核—低阻壳与斑岩模型一致，但只是一般支持；只有侵入接触、蚀变分带、Cu-Mo 分带和年龄关系共同成立时，才能强支持斑岩成矿中心。矿化预测位置优先放在高阻核边缘和核壳过渡带，而不是低阻壳中心。</p>
+<hr>
+<h1>10. 版本维护规则</h1>
+<ul>
+<li>新条目先分配编号，再写内容；</li>
+<li>编号不复用，废弃条目保留指向；</li>
+<li>定量数值必须记录来源、实验条件和适用范围；</li>
+<li>本地玉龙数据与文献类比数据分表存储；</li>
+<li>每次模型修正保留旧版本和失败原因；</li>
+<li>文献 DOI 未核验时明确标记；</li>
+<li>案例预测在验证前冻结，验证后不改写原始预测。</li>
+</ul>
+<hr>
+<h1>11. 八阶段完成状态</h1>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>状态</th>
+<th>成果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一阶段</td>
+<td>已完成</td>
+<td>目录、分类树、字段、编号、表间关系</td>
+</tr>
+<tr>
+<td>第二阶段</td>
+<td>已完成</td>
+<td>20 类异常、13 类机制、定量模型</td>
+</tr>
+<tr>
+<td>第三阶段</td>
+<td>已完成</td>
+<td>24 个岩石、18 个矿物、8 个组合</td>
+</tr>
+<tr>
+<td>第四阶段</td>
+<td>已完成</td>
+<td>45 个成因模型、10 组鉴别</td>
+</tr>
+<tr>
+<td>第五阶段</td>
+<td>已完成</td>
+<td>15 个成矿体系</td>
+</tr>
+<tr>
+<td>第六阶段</td>
+<td>已完成</td>
+<td>12 类测井、12 类岩相、钻孔流程</td>
+</tr>
+<tr>
+<td>第七阶段</td>
+<td>已完成</td>
+<td>证据等级、12 类证据、证据矩阵</td>
+</tr>
+<tr>
+<td>第八阶段</td>
+<td>已完成</td>
+<td>总索引、查询路径、案例与文献体系</td>
+</tr>
+</tbody></table>
+<p>手册框架已经闭环。下一步不再扩充通用条目，而应把玉龙真实 ModEM 参数、典型剖面、钻孔和测井资料填入 CS-YL-001，用真实案例检验并修正判据。</p>
+</main></div></body></html>

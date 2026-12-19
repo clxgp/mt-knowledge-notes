@@ -1,0 +1,10 @@
+﻿relation_id,source,target,relation_type,applicable_conditions,evidence_level,discriminating_evidence,common_misinterpretation
+REL-EA-CM,EA,CM,候选机制,深度温度含水背景,C,IP磁化率矿物碳含量,低阻直接命名岩性
+REL-CM-RM,CM,RM,物质载体,矿物连通含水状态,C,岩心矿物物性,含量线性换算电阻率
+REL-RM-LA,RM,LA,组合成员,空间序列接触关系,B,蚀变分带层序,单点岩性定背景
+REL-LA-GM,LA,GM,成因解释,年龄构造流体证据,B,脉体同位素年代,组合相似即成因相同
+REL-GM-MS,GM,MS,成矿系统,元素组合围岩构造,B,Cu-Mo分带蚀变年龄,热液活动即成矿
+REL-BH-EA,BH,EA,标定验证,三维轨迹升尺度灵敏度,B,等效电阻率对比,单孔否定三维异常
+REL-EV-GM,EV,GM,支持反对排除,空间深度分辨率配准,A-G,最小鉴别组合,证据重复计数
+REL-CS-RF,CS,RF,文献支撑,DOI核验可迁移性,B,原始数据方法参数,类比参数冒充本地值
+REL-UC-GM,UC,GM,替代模型,缺失关键证据,G,下一步验证,强行唯一解释
