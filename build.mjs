@@ -15,9 +15,10 @@ const adaptor = liteAdaptor();
 RegisterHTMLHandler(adaptor);
 const tex = new TeX({ packages: AllPackages });
 const svg = new SVG({ fontCache: 'local' });
-let doc;
+let doc, svgJax;
 function resetMathDoc() {
-  doc = mathjax.document('', { InputJax: new TeX({ packages: AllPackages }), OutputJax: new SVG({ fontCache: 'local' }) });
+  svgJax = new SVG({ fontCache: 'global' });
+  doc = mathjax.document('', { InputJax: new TeX({ packages: AllPackages }), OutputJax: svgJax });
 }
 resetMathDoc();
 
@@ -53,6 +54,8 @@ function parseNote(path) {
   let html = marked.parse(md);
   html = html.replace(/<p>@@MATH(\d+)@@<\/p>/g, (_, i) => maths[+i]);
   html = html.replace(/@@MATH(\d+)@@/g, (_, i) => maths[+i]);
+  const cache = adaptor.outerHTML(svgJax.fontCache.getCache());
+  html = `<svg style="display:none">${cache}</svg>` + html;
   return { title, html };
 }
 
