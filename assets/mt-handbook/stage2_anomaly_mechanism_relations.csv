@@ -1,0 +1,11 @@
+﻿relation_id,anomaly_id,mechanism_id,priority,interpretation,discriminating_evidence,common_misinterpretation
+REL-EA-CM-001,EA-01,CM-01,优先候选,连通硫化物网脉,IP;硫含量;岩心连通性,黄铁矿壳误作铜矿体
+REL-EA-CM-002,EA-01,CM-02,优先候选,连通石墨/碳质层,碳含量;层状几何,碳质围岩误作蚀变壳
+REL-EA-CM-003,EA-01,CM-05,优先候选,湿黏土泥化带,XRD;CEC;含水率,干湿状态忽略
+REL-EA-CM-004,EA-13,CM-04,优先候选,垂向裂隙流体/古通道,井温;裂隙;蚀变分带,误作现今熔体柱
+REL-EA-CM-005,EA-14,CM-05,优先候选,黏土断层泥,断层岩;渗透性,低阻误作高渗透
+REL-EA-CM-006,EA-15,CM-13,优先候选,硅化或完整侵入核,石英;磁化率;密度,高阻误作无矿
+REL-EA-CM-007,EA-08,CM-10,优先候选,蚀变前锋复合导电,品位峰;矿物突变,梯度中心误作精确接触面
+REL-EA-CM-008,EA-11,CM-02,优先候选,顺层碳质层,层序;碳含量,误作环壳蚀变
+REL-EA-CM-009,EA-16,CM-06,需特殊证据,深部部分熔融,热流;地震低速高衰减,高导直接等同熔体
+REL-EA-CM-010,EA-04,CM-01,可能,孤立浸染硫化物,IP;化验;岩心,中阻排除矿化

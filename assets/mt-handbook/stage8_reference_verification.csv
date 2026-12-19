@@ -1,0 +1,9 @@
+﻿reference_id,verification_status,example,journal,doi_status,linked_ids
+RF-EXAMPLE-001,待核验,藏南高导层熔体流体例证,Geophysical Journal International,待核DOI,EA-16;CM-06;GM-DEEP-001;GM-DEEP-002
+RF-EXAMPLE-002,待核验,九重火山流体通道例证,Geophysical Journal International,待核DOI,EA-13;CM-05;GM-HYD-005
+RF-EXAMPLE-003,待核验,San Andreas断裂导体例证,Geophysical Journal International,待核DOI,EA-14;CM-04;CM-05
+RF-EXAMPLE-004,待核验,维苏威盐水冷却岩浆例证,Geochemistry Geophysics Geosystems,待核DOI,EA-01;CM-04;CM-06;CM-13
+RF-EXAMPLE-005,待核验,风化地形电阻率例证,Near Surface Geophysics,待核DOI,EA-19;CM-05;GM-SUP-001
+RF-EXAMPLE-006,待核验,SAFOD黏土断层泥例证,Journal of Geophysical Research Solid Earth,待核DOI,CM-05;GM-TEC-005
+RF-EXAMPLE-007,待核验,Santa Maria岩石物理例证,Geophysical Prospecting,待核DOI,CM-01;CM-10;EV-IP-001
+RF-EXAMPLE-008,待核验,Archie物理解释例证,Journal of Geophysical Research Solid Earth,待核DOI,QM-01;CM-03

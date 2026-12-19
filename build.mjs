@@ -36,6 +36,7 @@ const CATEGORIES = [
   ['cem', '数学物理方程与计算电磁学'],
   ['bayes', '概率与贝叶斯'],
   ['mt', '大地电磁'],
+  ['geo', '地质解释判据手册'],
 ];
 
 function parseNote(path) {
@@ -97,7 +98,7 @@ nav li a:hover{color:var(--accent)}nav li a.active{color:var(--accent);font-weig
 main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 42px}
 h1{font-size:27px;line-height:1.4;margin:0 0 18px}h2{font-size:20px;margin:30px 0 10px;color:#123}
 blockquote{border-left:4px solid var(--accent);background:#eef6f6;margin:16px 0;padding:10px 18px;border-radius:0 10px 10px 0}
-table{border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:6px 14px}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 14px}
 .math-display{overflow-x:auto;text-align:center;margin:16px 0;padding:4px 0}
 mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
 .math-display mjx-container[jax="SVG"]{display:block}
@@ -122,7 +123,7 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 
 const indexBody = `<h1>知识笔记</h1>
-<p>LU 分解、共轭梯度法等数学基础；七本书整合精炼的「数学物理方程与计算电磁学」八章系列（PDE 分类与 Maxwell 表述、三类典型方程、分离变量与特殊函数、Green 函数与矩量法、变分与有限元、FDTD、方法对比与混合法、落到大地电磁扩散正演）；高斯过程回归、电磁贝叶斯反演、NI-RB 代理模型，以及 SSDR 三维反演与 EFDO 跨维贝叶斯反演两篇论文的数学原理笔记。公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
+<p>LU 分解、共轭梯度法等数学基础；七本书整合精炼的「数学物理方程与计算电磁学」八章系列（PDE 分类与 Maxwell 表述、三类典型方程、分离变量与特殊函数、Green 函数与矩量法、变分与有限元、FDTD、方法对比与混合法、落到大地电磁扩散正演）；高斯过程回归、电磁贝叶斯反演、NI-RB 代理模型，以及 SSDR 三维反演与 EFDO 跨维贝叶斯反演两篇论文的数学原理笔记；以及《大地电磁电性异常与地质成因理论模型综合判据手册》总览与九章（异常与导电机制、岩矿与组合、成因模型、成矿体系、钻孔测井、多源鉴别、交叉索引与已核验参考文献），附 CSV 判据数据表下载。公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
   CATEGORIES.map(([dir, label]) =>
     `<h2>${label}</h2><ul class="index-list">` +
     notes.filter(n => n.dir === dir).map(n => `<li><a href="${n.href}">${n.title}</a></li>`).join('') +

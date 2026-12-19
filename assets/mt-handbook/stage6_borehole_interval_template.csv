@@ -1,0 +1,2 @@
+﻿interval_id,borehole_id,depth_from_md,depth_to_md,core_lithology,alteration,mineralization,log_response,log_facies_id,mechanism_ids,anomaly_ids,genetic_model_ids,mineral_system_ids,modem_comparison,prediction_validation
+BH-EXAMPLE-001,ZK示例,0,100,待填,待填,待填,待填,待填,待填,待填,待填,待填,待填,待填
