@@ -26,7 +26,8 @@ function renderMath(src, display) {
 }
 
 const CATEGORIES = [
-  ['bayes', '高斯过程回归'],
+  ['bayes', '概率与贝叶斯'],
+  ['mt', '大地电磁'],
 ];
 
 function parseNote(path) {
@@ -106,8 +107,8 @@ function page(title, activeHref, prefix, body) {
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 
-const indexBody = `<h1>高斯过程回归</h1>
-<p>高斯过程回归学习笔记（GPML 第 2 章全内容）。公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
+const indexBody = `<h1>知识笔记</h1>
+<p>高斯过程回归、电磁贝叶斯反演与 NI-RB 代理模型的学习笔记。公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
   CATEGORIES.map(([dir, label]) =>
     `<h2>${label}</h2><ul class="index-list">` +
     notes.filter(n => n.dir === dir).map(n => `<li><a href="${n.href}">${n.title}</a></li>`).join('') +

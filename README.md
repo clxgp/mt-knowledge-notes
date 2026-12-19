@@ -1,9 +1,9 @@
-# 高斯过程回归笔记
+# 知识笔记
 
-高斯过程回归（GPML 第 2 章全内容）个人学习笔记，部署在 GitHub Pages：
-https://clxgp.github.io/mt-knowledge-notes/
+个人学习笔记网站，部署在 GitHub Pages：https://clxgp.github.io/mt-knowledge-notes/
 
-- `notes/bayes/gpml-ch2-regression.md` 笔记源文件（Markdown + LaTeX 公式）
+- `notes/bayes/` 高斯过程回归（GPML 第 2 章全内容）、电磁贝叶斯反演及基础原理
+- `notes/mt/` 论文中 NI-RB 的数学物理原理
 - `build.mjs` 构建脚本：Markdown → HTML，公式用 MathJax 在**构建时预渲染为内嵌 SVG**（Computer Modern 字形），页面不依赖运行时 JS 或字体加载
 - 发布方式：构建产物推送到 `gh-pages` 分支，GitHub Pages 从该分支部署
 
