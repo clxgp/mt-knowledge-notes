@@ -15,13 +15,18 @@ const adaptor = liteAdaptor();
 RegisterHTMLHandler(adaptor);
 const tex = new TeX({ packages: AllPackages });
 const svg = new SVG({ fontCache: 'local' });
-const doc = mathjax.document('', { InputJax: tex, OutputJax: svg });
+let doc;
+function resetMathDoc() {
+  doc = mathjax.document('', { InputJax: new TeX({ packages: AllPackages }), OutputJax: new SVG({ fontCache: 'local' }) });
+}
+resetMathDoc();
 
 function renderMath(src, display) {
   const node = doc.convert(src, { display, em: 16, ex: 8, containerWidth: 800 });
   let html = adaptor.outerHTML(node);
   // Strip MathJax's assistive MathML to keep pages lean; keep the SVG.
   html = html.replace(/<mjx-assistive-mml[\s\S]*?<\/mjx-assistive-mml>/g, '');
+  html = html.replace(/ data-(mml-node|mjx-texclass|c)="[^"]*"/g, '');
   return display ? `<div class="math-display">${html}</div>` : html;
 }
 
@@ -31,6 +36,7 @@ const CATEGORIES = [
 ];
 
 function parseNote(path) {
+  resetMathDoc();
   let md = readFileSync(path, 'utf8');
   const titleMatch = md.match(/^#\s+(.+)$/m);
   const title = titleMatch ? titleMatch[1].trim() : basename(path, '.md');
