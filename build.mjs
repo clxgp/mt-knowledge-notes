@@ -108,7 +108,7 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 
 const indexBody = `<h1>知识笔记</h1>
-<p>高斯过程回归、电磁贝叶斯反演与 NI-RB 代理模型的学习笔记。公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
+<p>高斯过程回归、电磁贝叶斯反演、NI-RB 代理模型，以及 SSDR 三维反演与 EFDO 跨维贝叶斯反演两篇论文的数学原理笔记。公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
   CATEGORIES.map(([dir, label]) =>
     `<h2>${label}</h2><ul class="index-list">` +
     notes.filter(n => n.dir === dir).map(n => `<li><a href="${n.href}">${n.title}</a></li>`).join('') +
