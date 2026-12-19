@@ -1,7 +1,7 @@
 // Build script: notes/*.md -> dist/*.html
 // Formulas are pre-rendered to inline SVG (Computer Modern glyphs) at build
 // time, so pages display math with no runtime JS and no web-font loading.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { marked } from 'marked';
 import { mathjax } from 'mathjax-full/js/mathjax.js';
@@ -97,6 +97,9 @@ table{border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);
 mjx-container[jax="SVG"]{display:inline-block;vertical-align:middle}
 .math-display mjx-container[jax="SVG"]{display:block}
 code{background:#eef2f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+pre{background:#0f1c26;color:#e6eef4;border-radius:10px;padding:16px 18px;overflow-x:auto;line-height:1.6}
+pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+main img{max-width:100%;height:auto;display:block;margin:14px auto;border:1px solid var(--line);border-radius:10px}
 a{color:var(--accent)}
 .index-list{list-style:none;padding:0}.index-list li{margin:10px 0;font-size:17px}
 .cat{color:var(--muted);font-size:13px;margin-left:8px}
@@ -124,5 +127,9 @@ writeFileSync('dist/index.html', page('首页', '', '', indexBody));
 for (const n of notes) {
   mkdirSync(join('dist', n.dir), { recursive: true });
   writeFileSync(join('dist', n.href), page(n.title, n.href, '../', `<h1>${n.title}</h1>${n.html}`));
+}
+// Copy figures and downloadable example code next to the pages.
+for (const dir of ['assets', 'examples']) {
+  if (existsSync(dir)) cpSync(dir, join('dist', dir), { recursive: true });
 }
 console.log(`Built ${notes.length} notes + index into dist/`);
