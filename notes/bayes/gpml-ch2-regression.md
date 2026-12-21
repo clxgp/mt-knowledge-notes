@@ -89,37 +89,116 @@ $N$ 可以比 $D$ 大得多，函数形状随之丰富。把 2.1.1 的公式里�
 
 $$\bar f_*=\sigma_n^{-2}\boldsymbol\phi_*^\top A^{-1}\Phi\mathbf y,\qquad \mathbb V[f_*]=\boldsymbol\phi_*^\top A^{-1}\boldsymbol\phi_*,\qquad A=\sigma_n^{-2}\Phi\Phi^\top+\Sigma_p^{-1} \tag{2.9}$$
 
-问题是 $A$ 是 $N\times N$，$N$ 大时求逆昂贵。用矩阵恒等式（Woodbury / 推送恒等式）把 $N$ 维求逆换成 $n$ 维：
+问题是 $A$ 是 $N\times N$，$N$ 大时求逆昂贵。下面把式 (2.9) 具体改写成核形式；这不是重新做一次贝叶斯推断，而是用两个矩阵恒等式消去特征维数 $N$：均值用推送（push-through）恒等式，方差用 Woodbury 恒等式。
 
-$$A^{-1}\Phi=\Sigma_p\Phi\left(\sigma_n^2 I+\Phi^\top\Sigma_p\Phi\right)^{-1} \tag{2.10}$$
-
-代回后，预测式里 $\boldsymbol\phi$ **只以內积 $\boldsymbol\phi(\mathbf x)^\top\Sigma_p\boldsymbol\phi(\mathbf x')$ 的形式出现**。于是定义核函数
+先把维度与核矩阵写清。$\boldsymbol\phi(\mathbf x)\in\mathbb R^N$，$\Phi=[\boldsymbol\phi(\mathbf x_1),\ldots,\boldsymbol\phi(\mathbf x_n)]\in\mathbb R^{N\times n}$（每列一个训练点的特征），$\Sigma_p\in\mathbb R^{N\times N}$，$A\in\mathbb R^{N\times N}$。定义核函数
 
 $$k(\mathbf x,\mathbf x')=\boldsymbol\phi(\mathbf x)^\top\Sigma_p\boldsymbol\phi(\mathbf x') \tag{2.11}$$
 
-预测就完全用核写出（记 $K=\Phi^\top\Sigma_p\Phi$，$\mathbf k_*=\Phi^\top\Sigma_p\boldsymbol\phi_*$）：
+则训练点两两的核值组成 Gram 矩阵，测试点与训练点的核值组成向量：
+
+$$K=\Phi^\top\Sigma_p\Phi\in\mathbb R^{n\times n},\qquad K_{ij}=k(\mathbf x_i,\mathbf x_j),$$
+
+$$\mathbf k_*=\Phi^\top\Sigma_p\boldsymbol\phi_*\in\mathbb R^{n\times1},\qquad (\mathbf k_*)_i=k(\mathbf x_i,\mathbf x_*),\qquad k_{**}=\boldsymbol\phi_*^\top\Sigma_p\boldsymbol\phi_*=k(\mathbf x_*,\mathbf x_*).$$
+
+#### 均值：推送恒等式
+
+关键恒等式是
+
+$$\sigma_n^{-2}A^{-1}\Phi=\Sigma_p\Phi\left(K+\sigma_n^2 I\right)^{-1}. \tag{2.10}$$
+
+不要背它，把左边乘上 $A$ 即可验证。由 $A=\Sigma_p^{-1}+\sigma_n^{-2}\Phi\Phi^\top$，
+
+$$A\Sigma_p\Phi=\left(\Sigma_p^{-1}+\sigma_n^{-2}\Phi\Phi^\top\right)\Sigma_p\Phi=\Phi+\sigma_n^{-2}\Phi\left(\Phi^\top\Sigma_p\Phi\right)=\Phi+\sigma_n^{-2}\Phi K.$$
+
+再用 $\Phi=\sigma_n^{-2}\Phi(\sigma_n^2 I)$ 把 $\Phi$ 提出：
+
+$$A\Sigma_p\Phi=\sigma_n^{-2}\Phi\left(K+\sigma_n^2 I\right).$$
+
+两边左乘 $A^{-1}$、右乘 $(K+\sigma_n^2 I)^{-1}$，就得到式 (2.10)。代回式 (2.9) 的均值，并用 $\Sigma_p$ 对称得到 $\boldsymbol\phi_*^\top\Sigma_p\Phi=(\Phi^\top\Sigma_p\boldsymbol\phi_*)^\top=\mathbf k_*^\top$：
+
+$$\bar f_*=\boldsymbol\phi_*^\top\left[\Sigma_p\Phi\left(K+\sigma_n^2 I\right)^{-1}\right]\mathbf y=\mathbf k_*^\top\left(K+\sigma_n^2 I\right)^{-1}\mathbf y.$$
+
+维度核对：$\mathbf k_*^\top$ 是 $1\times n$，$(K+\sigma_n^2 I)^{-1}$ 是 $n\times n$，$\mathbf y$ 是 $n\times1$，乘积是标量。
+
+#### 方差：Woodbury 恒等式及其证明
+
+方差里出现的是 $A^{-1}$ 本身，需要 Woodbury 恒等式。一般形式是：设 $P$ 为 $m\times m$ 可逆矩阵，$U$ 为 $m\times r$ 矩阵，$C$ 为 $r\times r$ 可逆矩阵，$V$ 为 $r\times m$ 矩阵，则
+
+$$(P+UCV)^{-1}=P^{-1}-P^{-1}U\left(C^{-1}+VP^{-1}U\right)^{-1}VP^{-1}.$$
+
+它把 $m\times m$ 矩阵的求逆换成 $r\times r$ 矩阵 $(C^{-1}+VP^{-1}U)$ 的求逆。证明只需验证右端确实是左端的逆。记 $M=C^{-1}+VP^{-1}U$，候选逆为 $B=P^{-1}-P^{-1}UM^{-1}VP^{-1}$。展开乘积：
+
+$$(P+UCV)B=I-UM^{-1}VP^{-1}+UCVP^{-1}-UC\left(VP^{-1}U\right)M^{-1}VP^{-1}.$$
+
+后三项提出左因子 $U$ 与右因子 $VP^{-1}$：
+
+$$(P+UCV)B=I+U\left[-M^{-1}+C-C\left(VP^{-1}U\right)M^{-1}\right]VP^{-1}.$$
+
+方括号内含 $M^{-1}$ 的两项合并为 $-[I+C(VP^{-1}U)]M^{-1}$；而由 $M$ 的定义，$I+C(VP^{-1}U)=C(C^{-1}+VP^{-1}U)=CM$，所以方括号内等于 $C-(CM)M^{-1}=0$。于是 $(P+UCV)B=I$，恒等式得证。
+
+在我们的情形中 $A=\Sigma_p^{-1}+\sigma_n^{-2}\Phi\Phi^\top$，逐项对照 $P=\Sigma_p^{-1}$、$U=\Phi$、$C=\sigma_n^{-2}I_n$、$V=\Phi^\top$，并注意 $C^{-1}+VP^{-1}U=\sigma_n^2 I_n+\Phi^\top\Sigma_p\Phi=K+\sigma_n^2 I_n$，得到
+
+$$A^{-1}=\Sigma_p-\Sigma_p\Phi\left(K+\sigma_n^2 I\right)^{-1}\Phi^\top\Sigma_p.$$
+
+代回式 (2.9) 的方差：
+
+$$\begin{aligned}
+\mathbb V[f_*]&=\boldsymbol\phi_*^\top\Sigma_p\boldsymbol\phi_*-\boldsymbol\phi_*^\top\Sigma_p\Phi\left(K+\sigma_n^2 I\right)^{-1}\Phi^\top\Sigma_p\boldsymbol\phi_*\\
+&=k_{**}-\mathbf k_*^\top\left(K+\sigma_n^2 I\right)^{-1}\mathbf k_*.
+\end{aligned}$$
+
+合并均值与方差，预测完全用核写出：
 
 $$\bar f_*=\mathbf k_*^\top\left(K+\sigma_n^2 I\right)^{-1}\mathbf y,\qquad \mathbb V[f_*]=k_{**}-\mathbf k_*^\top\left(K+\sigma_n^2 I\right)^{-1}\mathbf k_* \tag{2.12}$$
 
+注意 $\boldsymbol\phi$ 与 $\Sigma_p$ 单独都不再出现，只以组合 $\boldsymbol\phi(\mathbf x)^\top\Sigma_p\boldsymbol\phi(\mathbf x')$ 即核值的形式出现。记 $\boldsymbol\alpha=(K+\sigma_n^2 I)^{-1}\mathbf y$，均值可读作 $\bar f_*=\sum_{i=1}^n\alpha_i k(\mathbf x_*,\mathbf x_i)$：预测是训练点的核加权组合；方差是先验方差 $k_{**}$ 减去一个非负项，看到数据后不确定性只会减小。$\sigma_n^2 I$ 既对应观测噪声，也保证 $K+\sigma_n^2 I$ 可逆。
+
 这就是**核技巧**：不需要显式算出 $\boldsymbol\phi$，只需给出核 $k$。$\boldsymbol\phi$ 可以是无穷维的（例如平方指数核对应的特征空间无穷维），计算量却只取决于数据个数 $n$。代价是求逆从 $N\times N$ 变成 $n\times n$：$n$ 很大时这反而成为瓶颈（2.2 节末尾谈复杂度）。
+
+#### 数值验证：两种写法等价
+
+取 $N=n=2$：$\boldsymbol\phi(\mathbf x_1)=(1,0)^\top$，$\boldsymbol\phi(\mathbf x_2)=(1,1)^\top$，$\boldsymbol\phi_*=(1,2)^\top$，$\Sigma_p=I$，$\sigma_n^2=1$，$\mathbf y=(2,3)^\top$。则 $\Phi=\begin{bmatrix}1&1\\0&1\end{bmatrix}$，$A=\Phi\Phi^\top+I=\begin{bmatrix}3&1\\1&2\end{bmatrix}$，$K=\Phi^\top\Phi=\begin{bmatrix}1&1\\1&2\end{bmatrix}$，$\mathbf k_*=\Phi^\top\boldsymbol\phi_*=(1,3)^\top$。权重空间写法给出 $\bar f_*=\boldsymbol\phi_*^\top A^{-1}\Phi\mathbf y=3$、$\mathbb V[f_*]=\boldsymbol\phi_*^\top A^{-1}\boldsymbol\phi_*=2$；核写法中 $(K+I)^{-1}\mathbf y=(0.6,0.8)^\top$，$\bar f_*=\mathbf k_*^\top(0.6,0.8)^\top=0.6+2.4=3$，$\mathbb V[f_*]=k_{**}-\mathbf k_*^\top(K+I)^{-1}\mathbf k_*=5-3=2$。两条路结果完全一致。
+
+```python
+import numpy as np
+Phi = np.array([[1., 1.], [0., 1.]])   # 列是 phi(x1), phi(x2)
+phis = np.array([1., 2.]); y = np.array([2., 3.]); sn2 = 1.0
+A = Phi @ Phi.T / sn2 + np.eye(2)       # Sigma_p = I
+print(phis @ np.linalg.inv(A) @ Phi @ y / sn2,
+      phis @ np.linalg.inv(A) @ phis)   # 权重空间写法: 3.0 2.0
+K = Phi.T @ Phi; ks = Phi.T @ phis
+print(ks @ np.linalg.inv(K + sn2*np.eye(2)) @ y,
+      phis @ phis - ks @ np.linalg.inv(K + sn2*np.eye(2)) @ ks)  # 核写法: 3.0 2.0
+```
 
 #### 二次特征例子
 
-取 $\boldsymbol\phi(x)=(1,x,x^2)^\top$、$\Sigma_p=I$，则 $k(x,x')=1+xx'+(xx')^2$。同 3 点：
+取 $\boldsymbol\phi(x)=(1,x,x^2)^\top$、$\Sigma_p=I$，则 $k(x,x')=1+xx'+(xx')^2$。训练数据仍是前面人为选定的 3 点
 
-$$K=\begin{bmatrix}3&1&1\\1&1&1\\1&1&3\end{bmatrix},\qquad \boldsymbol\alpha=(K+I)^{-1}\mathbf y=\left(-\tfrac38,-\tfrac18,\tfrac58\right)^\top$$
+$$(x_1,y_1)=(-1,-1),\qquad (x_2,y_2)=(0,0),\qquad (x_3,y_3)=(1,2),$$
 
-（取 $\sigma_n^2=1$）。预测 $x_*=2$：$\mathbf k_*=(k(-1,2),k(0,2),k(1,2))^\top=(3,1,7)^\top$，均值 $\mathbf k_*^\top\boldsymbol\alpha=-\frac98-\frac18+\frac{35}8=\frac{25}8=3.125$，方差 $k_{**}-\mathbf k_*^\top(K+I)^{-1}\mathbf k_*=21-\frac{319}{24}=\frac{185}{24}\approx7.71$。二次曲线外推到 $x=2$ 均值冲高、方差暴涨——**核的选择就是函数形状与外推行为的先验**，选核等于选假设。
+即训练输入为 $-1,0,1$（选它们只是为了简单、对称、便于手算；真实问题中它们就是实际观测位置），$\mathbf y=(-1,0,2)^\top$。Gram 矩阵的元素是训练输入两两代入核函数，$K_{ij}=k(x_i,x_j)$：
+
+$$K=\begin{bmatrix}k(-1,-1)&k(-1,0)&k(-1,1)\\k(0,-1)&k(0,0)&k(0,1)\\k(1,-1)&k(1,0)&k(1,1)\end{bmatrix}=\begin{bmatrix}3&1&1\\1&1&1\\1&1&3\end{bmatrix}.$$
+
+取 $\sigma_n^2=1$，解 $(K+I)\boldsymbol\alpha=\mathbf y$ 得 $\boldsymbol\alpha=\left(-\tfrac38,-\tfrac18,\tfrac58\right)^\top$。预测 $x_*=2$ 时，$\mathbf k_*$ 是每个训练输入与测试点的核值：$\mathbf k_*=(k(-1,2),k(0,2),k(1,2))^\top=(3,1,7)^\top$，均值 $\mathbf k_*^\top\boldsymbol\alpha=-\frac98-\frac18+\frac{35}8=\frac{25}8=3.125$，方差 $k_{**}-\mathbf k_*^\top(K+I)^{-1}\mathbf k_*=21-\frac{319}{24}=\frac{185}{24}\approx7.71$。二次曲线外推到 $x=2$ 均值冲高、方差暴涨——**核的选择就是函数形状与外推行为的先验**，选核等于选假设。
 
 ## 2.2 函数空间视角
 
 ### 高斯过程的定义
 
+函数空间视角不是凭空换了一套模型，它就是 2.1 节权重先验在函数值上的投影。由 $f(\mathbf x)=\boldsymbol\phi(\mathbf x)^\top\mathbf w$、$\mathbf w\sim\mathcal N(\mathbf 0,\Sigma_p)$，任意一点的函数值均值为 $\mathbb E[f(\mathbf x)]=\boldsymbol\phi(\mathbf x)^\top\mathbb E[\mathbf w]=0$，任意两点的函数值协方差为
+
+$$\operatorname{cov}\big(f(\mathbf x),f(\mathbf x')\big)=\mathbb E\big[\boldsymbol\phi(\mathbf x)^\top\mathbf w\mathbf w^\top\boldsymbol\phi(\mathbf x')\big]=\boldsymbol\phi(\mathbf x)^\top\Sigma_p\boldsymbol\phi(\mathbf x')=k(\mathbf x,\mathbf x').$$
+
+再任取有限个输入点 $\mathbf x_1,\ldots,\mathbf x_n$，函数值向量 $\mathbf f=\Phi^\top\mathbf w$ 是高斯向量 $\mathbf w$ 的线性变换，所以服从联合高斯，均值为 $\mathbf 0$、协方差为 $\Phi^\top\Sigma_p\Phi=K$。也就是说，**任意有限个函数值都服从联合高斯分布，其均值和协方差分别由均值函数与核函数决定**。把这一点抽象出来，就是高斯过程的定义。
+
 **高斯过程是随机变量的集合，其中任意有限个服从联合高斯分布。** 它由均值函数 $m(\mathbf x)$ 与协方差函数（核）$k(\mathbf x,\mathbf x')$ 完全指定，记
 
 $$f(\mathbf x)\sim\mathcal{GP}\big(m(\mathbf x),\,k(\mathbf x,\mathbf x')\big) \tag{2.13}$$
 
-实际中常取 $m\equiv0$（非零均值在 2.7 节处理）。最常用的核是平方指数（SE）核：
+实际中常取 $m\equiv0$（非零均值在 2.7 节处理），这与上面权重先验均值为零对应。函数空间视角的推广在于：不再要求先写出有限维的 $\boldsymbol\phi(\mathbf x)$ 与 $\mathbf w$，而是直接指定 $m(\mathbf x)$ 与 $k(\mathbf x,\mathbf x')$。最常用的核是平方指数（SE）核，它不是从某个有限维特征推出来的，而是一个直接选定的协方差函数（对应无穷维特征空间）：
 
 $$k(\mathbf x,\mathbf x')=\sigma_f^2\exp\!\left(-\frac{|\mathbf x-\mathbf x'|^2}{2\ell^2}\right) \tag{2.14}$$
 
@@ -129,15 +208,63 @@ $\sigma_f^2$ 是信号方差（函数值偏离均值的典型幅度），$\ell$ 
 
 ### 从先验到后验：高斯条件分布
 
-训练函数值 $\mathbf f=(f(\mathbf x_1),\dots,f(\mathbf x_n))^\top$ 与测试函数值 $\mathbf f_*$ 的联合先验是
+训练函数值 $\mathbf f=(f(\mathbf x_1),\dots,f(\mathbf x_n))^\top$ 与测试函数值 $\mathbf f_*$（$n_*$ 个测试点）的联合先验可以直接从权重空间推出。把训练与测试特征并排 $\Phi_{\mathrm{all}}=[\Phi\ \ \Phi_*]$，则 $[\mathbf f;\mathbf f_*]=[\Phi^\top;\Phi_*^\top]\mathbf w$ 仍是 $\mathbf w$ 的线性变换，联合高斯，协方差分块乘开为
+
+$$\operatorname{cov}\begin{bmatrix}\mathbf f\\ \mathbf f_*\end{bmatrix}=\begin{bmatrix}\Phi^\top\\ \Phi_*^\top\end{bmatrix}\Sigma_p\begin{bmatrix}\Phi & \Phi_*\end{bmatrix}=\begin{bmatrix}\Phi^\top\Sigma_p\Phi & \Phi^\top\Sigma_p\Phi_*\\ \Phi_*^\top\Sigma_p\Phi & \Phi_*^\top\Sigma_p\Phi_*\end{bmatrix}=\begin{bmatrix}K & K_*\\ K_*^\top & K_{**}\end{bmatrix}.$$
+
+其中 $K\in\mathbb R^{n\times n}$ 是训练点彼此的核矩阵，$K_*\in\mathbb R^{n\times n_*}$ 是训练点与测试点的核矩阵（$(K_*)_{ij}=k(\mathbf x_i,\mathbf x_{*j})$），$K_{**}\in\mathbb R^{n_*\times n_*}$ 是测试点彼此的核矩阵。于是
 
 $$\begin{bmatrix}\mathbf f\\ \mathbf f_*\end{bmatrix}\sim\mathcal N\!\left(\mathbf 0,\ \begin{bmatrix}K & K_*\\ K_*^\top & K_{**}\end{bmatrix}\right) \tag{2.15}$$
 
-观测 $\mathbf y=\mathbf f+\boldsymbol\varepsilon$，$\boldsymbol\varepsilon\sim\mathcal N(\mathbf 0,\sigma_n^2 I)$，所以 $\mathbf y$ 与 $\mathbf f_*$ 的联合分布为
+只有一个测试点时，$K_*$ 退化为列向量 $\mathbf k_*$，$K_{**}$ 退化为标量 $k_{**}$。
+
+观测 $\mathbf y=\mathbf f+\boldsymbol\varepsilon$，$\boldsymbol\varepsilon\sim\mathcal N(\mathbf 0,\sigma_n^2 I)$ 且与函数值独立。逐块算协方差：$\operatorname{cov}(\mathbf y)=\operatorname{cov}(\mathbf f+\boldsymbol\varepsilon)=K+\sigma_n^2 I$（交叉项因独立为零）；$\operatorname{cov}(\mathbf y,\mathbf f_*)=\operatorname{cov}(\mathbf f,\mathbf f_*)+\operatorname{cov}(\boldsymbol\varepsilon,\mathbf f_*)=K_*$；$\operatorname{cov}(\mathbf f_*)=K_{**}$。所以 $\mathbf y$ 与 $\mathbf f_*$ 的联合分布为
 
 $$\begin{bmatrix}\mathbf y\\ \mathbf f_*\end{bmatrix}\sim\mathcal N\!\left(\mathbf 0,\ \begin{bmatrix}K+\sigma_n^2 I & K_*\\ K_*^\top & K_{**}\end{bmatrix}\right) \tag{2.16}$$
 
-对联合高斯做条件化（分块高斯条件公式：若 $[\mathbf a;\mathbf b]\sim\mathcal N(\mathbf 0,[[A,C],[C^\top,B]])$，则 $\mathbf b\mid\mathbf a\sim\mathcal N(C^\top A^{-1}\mathbf a,\ B-C^\top A^{-1}C)$），得到后验（单测试点写法）：
+噪声只出现在左上块，因为只有训练观测 $\mathbf y$ 含噪声，要预测的 $\mathbf f_*$ 是无噪声的真实函数值。
+
+#### 分块高斯条件公式的证明
+
+剩下只需对联合高斯做条件化。先把条件公式本身证出来。设一般地
+
+$$\begin{bmatrix}\mathbf a\\ \mathbf b\end{bmatrix}\sim\mathcal N\!\left(\mathbf 0,\ \begin{bmatrix}A & C\\ C^\top & B\end{bmatrix}\right),$$
+
+即 $\operatorname{cov}(\mathbf a)=A$、$\operatorname{cov}(\mathbf a,\mathbf b)=C$、$\operatorname{cov}(\mathbf b,\mathbf a)=C^\top$、$\operatorname{cov}(\mathbf b)=B$。构造残差
+
+$$\mathbf e=\mathbf b-C^\top A^{-1}\mathbf a.$$
+
+它与 $\mathbf a$ 的协方差为
+
+$$\operatorname{cov}(\mathbf e,\mathbf a)=\operatorname{cov}(\mathbf b,\mathbf a)-C^\top A^{-1}\operatorname{cov}(\mathbf a,\mathbf a)=C^\top-C^\top A^{-1}A=\mathbf 0.$$
+
+$\mathbf e$ 与 $\mathbf a$ 联合高斯（都是 $[\mathbf a;\mathbf b]$ 的线性变换）且协方差为零，所以二者独立。把 $\mathbf b$ 改写为 $\mathbf b=C^\top A^{-1}\mathbf a+\mathbf e$：给定 $\mathbf a$ 后第一项是已知常数，第二项 $\mathbf e$ 与 $\mathbf a$ 独立、分布不变。因此 $\mathbb E[\mathbf b\mid\mathbf a]=C^\top A^{-1}\mathbf a$，$\operatorname{cov}(\mathbf b\mid\mathbf a)=\operatorname{cov}(\mathbf e)$。
+
+再算 $\operatorname{cov}(\mathbf e)$。记 $L=C^\top A^{-1}$，则 $\mathbf e=\mathbf b-L\mathbf a$。这一步展开来自协方差定义：记去中心后的向量 $\tilde{\mathbf a}=\mathbf a-\mathbb E[\mathbf a]$、$\tilde{\mathbf b}=\mathbf b-\mathbb E[\mathbf b]$，则 $\mathbf e-\mathbb E[\mathbf e]=\tilde{\mathbf b}-L\tilde{\mathbf a}$，于是
+
+$$\operatorname{cov}(\mathbf e)=\mathbb E\big[(\tilde{\mathbf b}-L\tilde{\mathbf a})(\tilde{\mathbf b}-L\tilde{\mathbf a})^\top\big].$$
+
+把外积展开（注意 $(L\tilde{\mathbf a})^\top=\tilde{\mathbf a}^\top L^\top$），再逐项取期望，就得到与标量公式 $\operatorname{Var}(X-Y)=\operatorname{Var}(X)-\operatorname{Cov}(X,Y)-\operatorname{Cov}(Y,X)+\operatorname{Var}(Y)$ 完全平行的展开：
+
+$$\operatorname{cov}(\mathbf e)=\operatorname{cov}(\mathbf b-L\mathbf a)=\operatorname{cov}(\mathbf b)-\operatorname{cov}(\mathbf b,L\mathbf a)-\operatorname{cov}(L\mathbf a,\mathbf b)+\operatorname{cov}(L\mathbf a).$$
+
+两个交叉项为负号，是因为 $\mathbf e=\mathbf b-L\mathbf a$ 第二项带负号；最后一项为正号，是因为 $(-L\mathbf a)(-L\mathbf a)^\top$ 两个负号抵消。常数矩阵从协方差中提出时位置不同、转置不同：$\operatorname{cov}(\mathbf b,L\mathbf a)=\operatorname{cov}(\mathbf b,\mathbf a)L^\top$，$\operatorname{cov}(L\mathbf a,\mathbf b)=L\operatorname{cov}(\mathbf a,\mathbf b)$，$\operatorname{cov}(L\mathbf a)=L\operatorname{cov}(\mathbf a)L^\top$。代入已知块得
+
+$$\operatorname{cov}(\mathbf e)=B-C^\top L^\top-LC+LAL^\top.$$
+
+其中 $L^\top=(C^\top A^{-1})^\top=(A^{-1})^\top C=A^{-1}C$，最后一步用了 $A=\operatorname{cov}(\mathbf a)$ 对称、对称矩阵的逆也对称。逐项代入：
+
+$$\operatorname{cov}(\mathbf e)=B-C^\top A^{-1}C-C^\top A^{-1}C+C^\top A^{-1}AA^{-1}C=B-C^\top A^{-1}C,$$
+
+因为最后一项中 $A^{-1}A=I$，它与一个负项抵消。直观上，$B$ 是 $\mathbf b$ 原本的协方差，$C^\top A^{-1}C$ 是能被 $\mathbf a$ 线性解释掉的部分，相减即残差还剩的不确定性。于是分块高斯条件公式成立：
+
+$$\mathbf b\mid\mathbf a\sim\mathcal N\big(C^\top A^{-1}\mathbf a,\ B-C^\top A^{-1}C\big).$$
+
+把它用到式 (2.16)：取 $\mathbf a=\mathbf y$、$\mathbf b=\mathbf f_*$、$A=K+\sigma_n^2 I$、$C=K_*$、$B=K_{**}$，得到多测试点后验
+
+$$\mathbf f_*\mid X,\mathbf y,X_*\sim\mathcal N\Big(K_*^\top\big(K+\sigma_n^2 I\big)^{-1}\mathbf y,\ K_{**}-K_*^\top\big(K+\sigma_n^2 I\big)^{-1}K_*\Big).$$
+
+单测试点时 $K_*$ 换成 $\mathbf k_*$、$K_{**}$ 换成 $k_{**}$，即后验均值与方差：
 
 $$\bar f_*=\mathbf k_*^\top\left(K+\sigma_n^2 I\right)^{-1}\mathbf y \tag{2.17}$$
 
@@ -175,6 +302,8 @@ $$K=\begin{bmatrix}1&0.6065&0.1353\\0.6065&1&0.6065\\0.1353&0.6065&1\end{bmatrix
 | $\mathbb V[f_*]$ | $0.078$ | $0.074$ | $0.077$ | $0.078$ | $0.599$ |
 
 在训练点附近均值贴近观测但不穿过（噪声 $\sigma_n=0.3$ 允许偏离），方差压到约 $0.08$；到 $x_*=2$，均值被拉回向 0、方差涨到 $0.60$，向先验 $(0,1)$ 回归的趋势已经明显。
+
+再用同一组数核对一遍条件化公式的每一步：取 $\sigma_n=1$（其余不变），$K$ 同上，测试点 $x_*=2$ 的核向量为 $\mathbf k_*=(k(-1,2),k(0,2),k(1,2))^\top=(0.0111,0.1353,0.6065)^\top$。解 $(K+I)\boldsymbol\alpha=\mathbf y$ 得 $\boldsymbol\alpha\approx(-0.5215,-0.1716,1.0873)^\top$，于是 $\bar f_*=\mathbf k_*^\top\boldsymbol\alpha\approx0.6305$，$\mathbb V[f_*]=1-\mathbf k_*^\top(K+I)^{-1}\mathbf k_*\approx0.8146$（与 2.3 节扫描表中 $\sigma_n=1$ 一行一致）。$\mathbf k_*$ 中离测试点最近的 $x=1$ 对应分量最大，预测主要受该训练点影响；但 $x_*=2$ 已在训练范围之外且观测带噪声，后验方差仍保留了先验方差 $1$ 的大部分。
 
 ## 2.3 超参数变化的影响
 
