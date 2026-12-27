@@ -73,7 +73,7 @@ $$\left[J^\top C_d^{-1}J+\alpha C_m^{-1}+\beta C_s^{-1}+\gamma\sum_j U_j\right]\
 
 其中 $C_d^{-1}=W_d^\top W_d$、$C_m^{-1}=W_m^\top W_m$、$C_s^{-1}=W_x^\top W_x+W_y^\top W_y+W_z^\top W_z$、$U_j=\mathrm{diag}(u_{1j}^q,\dots,u_{Mj}^q)$。读法：左端四项刚度相加，右端四项梯度相加，每项把模型往自己满意的方向拉，$\alpha,\beta,\gamma$ 决定谁嗓门大。实际用预条件共轭梯度解方程、线搜索定步长。注意 $J^\top C_d^{-1}J$ 是 Gauss–Newton 近似 Hessian（丢掉二阶导数项 $\sum_k r_k\nabla^2 f_k$），残差大或强非线性时近似变差，需线搜索兜底。
 
-折中参数无客观准则：附录用随机向量迹估计给量级初值 $\alpha\propto(\lambda/c^n)\|W_dJ\mathbf x\|^2/\|W_m\mathbf x\|^2$（$\mathbf x$ 均匀随机向量，避免对稠密矩阵直接运算；随机化迹估计原理是 $\mathbb E[\mathbf x^\top A\mathbf x]=\mathrm{tr}(A)$ 的蒙特卡洛近似），再人工调 $\lambda,c$：rms 降太慢说明约束太强，约束无影响则反之。这是全方法最主观的一环，权重本质是声明对先验的信任度，应做敏感性扫描。
+折中参数无客观准则：附录用随机向量迹估计给量级初值 $\alpha\propto(\lambda/c^n)\|W_dJ\mathbf x\|^2/\|W_m\mathbf x\|^2$（$\mathbf x$ 均匀随机向量，避免对稠密矩阵直接运算；随机化迹估计 $\mathbb E[\mathbf x^\top A\mathbf x]=\mathrm{tr}(A)$ 只在 $\mathbb E[\mathbf x\mathbf x^\top]=\mathbf I$（如 $\pm1$ 或标准高斯向量）时无偏；若 $\mathbf x$ 各分量服从 $[0,1]$ 均匀分布则 $\mathbb E\|A\mathbf x\|^2=\frac1{12}\|A\|_F^2+\frac14\|A\mathbf 1\|^2$，只是量级启发式），再人工调 $\lambda,c$：rms 降太慢说明约束太强，约束无影响则反之。这是全方法最主观的一环，权重本质是声明对先验的信任度，应做敏感性扫描。
 
 ## 6 数值实验给出的物理认识
 

@@ -47,6 +47,18 @@ function parseNote(path) {
   const titleMatch = md.match(/^#\s+(.+)$/m);
   const title = titleMatch ? titleMatch[1].trim() : basename(path, '.md');
   md = md.replace(/^#\s+.+$/m, '');
+  // Protect code from math extraction: Python examples contain matplotlib
+  // mathtext ($...$) that must stay literal inside code blocks/spans.
+  const codes = [];
+  const escCode = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  md = md.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, s) => {
+    codes.push(`<pre><code>${escCode(s.replace(/\n$/, ''))}</code></pre>`);
+    return `\n\n@@CODE${codes.length - 1}@@\n\n`;
+  });
+  md = md.replace(/`([^`\n]+)`/g, (_, s) => {
+    codes.push(`<code>${escCode(s)}</code>`);
+    return `@@CODE${codes.length - 1}@@`;
+  });
   const maths = [];
   md = md.replace(/\$\$([\s\S]+?)\$\$/g, (_, s) => {
     maths.push(renderMath(s.trim(), true));
@@ -59,6 +71,8 @@ function parseNote(path) {
   let html = marked.parse(md);
   html = html.replace(/<p>@@MATH(\d+)@@<\/p>/g, (_, i) => maths[+i]);
   html = html.replace(/@@MATH(\d+)@@/g, (_, i) => maths[+i]);
+  html = html.replace(/<p>@@CODE(\d+)@@<\/p>/g, (_, i) => codes[+i]);
+  html = html.replace(/@@CODE(\d+)@@/g, (_, i) => codes[+i]);
   const cache = adaptor.outerHTML(svgJax.fontCache.getCache());
   html = `<svg style="display:none">${cache}</svg>` + html;
   return { title, html };
@@ -175,7 +189,7 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 
 const indexBody = `<h1>知识笔记</h1>
-<p>笔记按五类分组：<strong>方法类</strong>（LU 分解、共轭梯度法、奇异值分解 SVD）；<strong>数学物理方程与计算电磁学</strong>（七本书整合精炼的八章系列：PDE 分类与 Maxwell 表述、三类典型方程、分离变量与特殊函数、Green 函数与矩量法、变分与有限元、FDTD、方法对比与混合法、落到大地电磁扩散正演）；<strong>概率与贝叶斯</strong>（高斯过程回归、电磁贝叶斯反演）；<strong>大地电磁</strong>（NI-RB 代理模型，SSDR 三维反演与 EFDO 跨维贝叶斯反演的数学原理，以及快速稳健自助法与交叉梯度/GFCM 约束反演的公式推导与数学物理原理）；<strong>地质解释判据手册</strong>（《大地电磁电性异常与地质成因理论模型综合判据手册》总览与九章，附 CSV 判据数据表下载）。左侧目录可按类展开/收起并独立滚动，展开状态会被记住；公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
+<p>笔记按五类分组：<strong>方法类</strong>（LU 分解、共轭梯度法、奇异值分解 SVD）；<strong>数学物理方程与计算电磁学</strong>（七本书整合精炼的八章系列：PDE 分类与 Maxwell 表述、三类典型方程、分离变量与特殊函数、Green 函数与矩量法、变分与有限元、FDTD、方法对比与混合法、落到大地电磁扩散正演）；<strong>概率与贝叶斯</strong>（高斯过程回归、电磁贝叶斯反演）；<strong>大地电磁</strong>（NI-RB 代理模型，SSDR 三维反演与 EFDO 跨维贝叶斯反演的数学原理，快速稳健自助法与交叉梯度/GFCM 约束反演的公式推导章，以及七篇论文精读稿：快速稳健自助法、铜陵约束反演、SVGD 三维贝叶斯反演、阳高重-磁-MT 交叉梯度联合反演、Broken Hill 高阻地壳、新火山省岩浆管道，和 SVGD 与阳高权重交叉梯度深化补充）；<strong>地质解释判据手册</strong>（《大地电磁电性异常与地质成因理论模型综合判据手册》总览与九章，附 CSV 判据数据表下载）。左侧目录可按类展开/收起并独立滚动，展开状态会被记住；公式在构建时预渲染为矢量字形，打开即是原版 LaTeX 观感。</p>` +
   CATEGORIES.map(([dir, label]) => {
     const items = notes.filter(n => n.dir === dir);
     return `<details class="index-cat" open><summary><span class="index-cat-label">${label}</span>` +
