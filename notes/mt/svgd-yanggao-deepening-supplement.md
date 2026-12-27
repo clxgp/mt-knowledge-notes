@@ -20,7 +20,7 @@ $$\mathrm{KL}[q\,\|\,\pi]=\int q(\boldsymbol{m})\log\frac{q(\boldsymbol{m})}{\pi
 
 $$\mathrm{ELBO}[q]=\mathbb{E}_q[\log p(\boldsymbol{m},\boldsymbol{d}_{\mathrm{obs}})]-\mathbb{E}_q[\log q(\boldsymbol{m})]=\log p(\boldsymbol{d}_{\mathrm{obs}})-\mathrm{KL}[q\,\|\,\pi]$$
 
-$\log p(\boldsymbol{d}_{\mathrm{obs}})$ 对给定问题是常数，所以最大化 ELBO 与最小化 KL 是同一件事。本稿的问题更具体：**不预设 $q$ 的参数形式时，怎么让 $q$ 本身沿着 KL 下降的方向动？**答案是给 $q$ 的样本点一个速度场，算 KL 对移动量的导数，再选下降最快的速度场。下面三节就是这条链：密度怎么变（第 2 节）→ KL 导数怎么算（第 3 节）→ 最优速度场怎么选（第 4 节）。
+$\log p(\boldsymbol{d}_{\mathrm{obs}})$ 对给定问题是常数，所以最大化 ELBO 与最小化 KL 是同一件事。本稿的问题更具体：**不预设 $q$ 的参数形式时，怎么让 $q$ 本身沿着 KL 下降的方向动？** 答案是给 $q$ 的样本点一个速度场，算 KL 对移动量的导数，再选下降最快的速度场。下面三节就是这条链：密度怎么变（第 2 节）→ KL 导数怎么算（第 3 节）→ 最优速度场怎么选（第 4 节）。
 
 ### 2. 变换下密度怎么变：换元与 $\log\det$ 展开
 
